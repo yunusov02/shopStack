@@ -1,0 +1,811 @@
+# Daily learning list
+
+Nov 18, 2026 · companion to *Retail SaaS: slice-based roadmap*
+
+## How to use this list
+
+One topic a day, 30–45 minutes: read the resource, then do the small **Try** task. Tick the box when done. The days follow the roadmap's order, so each phase's topics come right before you build its slices.
+
+- **Pace:** 5 days a week is enough. At that pace the list takes about 9 months; day 89 is the job-ready checkpoint (about 4 months).
+- **Tired day:** read only, skip the Try task. A missed day is fine; pick up where you stopped, never "catch up" two days at once.
+- **Build on weekends:** when you finish a phase's days, build its slices in the main roadmap.
+- **Book chapters:** DDIA = *Designing Data-Intensive Applications*, 1st ed.; Cosmic Python = *Architecture Patterns with Python*, free at [cosmicpython.com](https://www.cosmicpython.com/).
+
+### Daily SQL + DSA practice
+
+Every day has three parts in one box: **Learn** (the topic, its resource and a small *Try* task), **SQL** (one problem) and **DSA** (one problem).
+
+- **SQL:** days 1–82 use [PostgreSQL Exercises](https://pgexercises.com/); "pgx Basic" means the next unsolved exercise in that section (if a section ends early, start the next one). Days 83–143 use [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/) and classic LeetCode database problems. From day 144, SQL tasks run on your own project's data. Solve in `psql`, not a GUI, and use `\timing` and `EXPLAIN`.
+- **DSA:** problems come from the [NeetCode 150](https://neetcode.io/practice) in a beginner-friendly order: easy first, mediums from day 31, hards at the end. Problems marked *premium* are free on neetcode.io. *Learn* days use *Grokking Algorithms* (Bhargava) chapters.
+- **Time box:** 20–30 minutes per problem. If stuck, watch NeetCode's video, then solve it again yourself the next day. This is a normal way to learn, not a failure.
+- **Low-energy day:** do Learn only, or SQL and DSA only.
+
+## Foundations · days 1–10
+
+The Python and tooling the whole roadmap leans on.
+
+- [ ] **Day 1 · Type hints and Pydantic models**
+  - **Learn:** [Pydantic: Models](https://docs.pydantic.dev/latest/concepts/models/). *Try:* write `Product` and `Sale` models with validation.
+  - **SQL:** pgx Basic
+  - **DSA:** *Learn* Big-O and binary search, *Grokking* ch. 1
+- [ ] **Day 2 · Decorators and closures**
+  - **Learn:** *Fluent Python* 2nd ed., ch. 9. *Try:* a decorator that logs how long a function takes.
+  - **SQL:** pgx Basic
+  - **DSA:** *Learn* hash tables, *Grokking* ch. 5
+- [ ] **Day 3 · Context managers**
+  - **Learn:** *Fluent Python* ch. 18. *Try:* a `@contextmanager` that opens and closes a fake connection.
+  - **SQL:** pgx Basic
+  - **DSA:** Contains Duplicate (easy)
+- [ ] **Day 4 · Iterators and generators**
+  - **Learn:** *Fluent Python* ch. 17. *Try:* read a large CSV line by line with a generator.
+  - **SQL:** pgx Basic
+  - **DSA:** Valid Anagram (easy)
+- [ ] **Day 5 · async/await and the event loop**
+  - **Learn:** *Fluent Python* ch. 21. *Try:* run three fake requests with `asyncio.gather` and time them.
+  - **SQL:** pgx Basic
+  - **DSA:** Two Sum (easy)
+- [ ] **Day 6 · HTTP basics: methods, status codes**
+  - **Learn:** [MDN: HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview). *Try:* list which status code each slice 1 endpoint should return.
+  - **SQL:** pgx Basic
+  - **DSA:** Valid Palindrome (easy), two pointers
+- [ ] **Day 7 · SQL refresher: SELECT, JOIN, GROUP BY**
+  - **Learn:** [PostgreSQL tutorial: The SQL language](https://www.postgresql.org/docs/current/tutorial-sql.html). *Try:* five queries on a products and sales table.
+  - **SQL:** pgx Basic
+  - **DSA:** Best Time to Buy and Sell Stock (easy)
+- [ ] **Day 8 · Git workflow**
+  - **Learn:** [Conventional Commits](https://www.conventionalcommits.org/). *Try:* branch protection on your repo; one PR merged into `main`.
+  - **SQL:** pgx Basic
+  - **DSA:** Valid Parentheses (easy), stacks
+- [ ] **Day 9 · Docker and Compose**
+  - **Learn:** [Docker: Get started](https://docs.docker.com/get-started/). *Try:* Postgres in Compose; connect with `psql`.
+  - **SQL:** pgx Basic
+  - **DSA:** Binary Search (easy)
+- [ ] **Day 10 · pytest: fixtures and parametrize**
+  - **Learn:** [pytest: Get started](https://docs.pytest.org/en/stable/getting-started.html), [fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html). *Try:* parametrized tests for a price-total function.
+  - **SQL:** pgx Basic
+  - **DSA:** *Learn* arrays vs linked lists, *Grokking* ch. 2; Reverse Linked List (easy)
+
+## Phase A · days 11–34
+
+Build slices 1–6 after these days.
+
+- [ ] **Day 11 · FastAPI first steps**
+  - **Learn:** [FastAPI tutorial: First steps](https://fastapi.tiangolo.com/tutorial/first-steps/). *Try:* `/health` endpoint.
+  - **SQL:** pgx Basic
+  - **DSA:** Merge Two Sorted Lists (easy)
+- [ ] **Day 12 · Dependencies**
+  - **Learn:** [FastAPI: Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/). *Try:* a dependency that returns settings.
+  - **SQL:** pgx Basic
+  - **DSA:** Linked List Cycle (easy)
+- [ ] **Day 13 · Lifespan and app factory**
+  - **Learn:** [FastAPI: Lifespan events](https://fastapi.tiangolo.com/advanced/events/). *Try:* `create_app()` that creates and disposes the engine.
+  - **SQL:** pgx Joins
+  - **DSA:** *Learn* recursion, *Grokking* ch. 3
+- [ ] **Day 14 · Routers and project layout**
+  - **Learn:** [FastAPI: Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/). *Try:* split `catalog` and `sales` routers.
+  - **SQL:** pgx Joins
+  - **DSA:** *Learn* binary trees (NeetCode video); Invert Binary Tree (easy)
+- [ ] **Day 15 · SQLAlchemy 2.0 ORM mapping**
+  - **Learn:** [SQLAlchemy: ORM quick start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html). *Try:* `Product` and `Barcode` models with `Mapped[...]`.
+  - **SQL:** pgx Joins
+  - **DSA:** Maximum Depth of Binary Tree (easy)
+- [ ] **Day 16 · Async engine and sessions**
+  - **Learn:** [SQLAlchemy: Asyncio](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html). *Try:* insert and read a product with an `AsyncSession`.
+  - **SQL:** pgx Joins
+  - **DSA:** Same Tree (easy)
+- [ ] **Day 17 · Transactions and session lifecycle**
+  - **Learn:** [SQLAlchemy: Transactions](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html). *Try:* show that a rollback undoes two inserts.
+  - **SQL:** pgx Joins
+  - **DSA:** Subtree of Another Tree (easy)
+- [ ] **Day 18 · Alembic migrations**
+  - **Learn:** [Alembic tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.html). *Try:* autogenerate the first migration, upgrade, downgrade.
+  - **SQL:** pgx Joins
+  - **DSA:** Diameter of Binary Tree (easy)
+- [ ] **Day 19 · Repository pattern**
+  - **Learn:** Cosmic Python [ch. 2](https://www.cosmicpython.com/book/chapter_02_repository.html). *Try:* `ProductRepository.get_by_barcode`.
+  - **SQL:** pgx Joins
+  - **DSA:** Balanced Binary Tree (easy)
+- [ ] **Day 20 · Service layer**
+  - **Learn:** Cosmic Python [ch. 4](https://www.cosmicpython.com/book/chapter_04_service_layer.html). *Try:* `SaleService.add_line` with no HTTP code inside.
+  - **SQL:** pgx Joins
+  - **DSA:** *Learn* dynamic programming idea; Climbing Stairs (easy)
+- [ ] **Day 21 · Unit of Work**
+  - **Learn:** Cosmic Python [ch. 6](https://www.cosmicpython.com/book/chapter_06_uow.html). *Try:* a UoW with `commit()` and rollback on exception.
+  - **SQL:** pgx Modifying
+  - **DSA:** Min Cost Climbing Stairs (easy)
+- [ ] **Day 22 · Money as Decimal, rounding**
+  - **Learn:** [Python `decimal`](https://docs.python.org/3/library/decimal.html). *Try:* show why `0.1 + 0.2` breaks with floats and not with `Decimal`.
+  - **SQL:** pgx Modifying
+  - **DSA:** *Learn* heaps (NeetCode video); Kth Largest Element in a Stream (easy)
+- [ ] **Day 23 · Async tests with httpx**
+  - **Learn:** [FastAPI: Async tests](https://fastapi.tiangolo.com/advanced/async-tests/). *Try:* an integration test that sells a product by barcode.
+  - **SQL:** pgx Modifying
+  - **DSA:** Last Stone Weight (easy)
+- [ ] **Day 24 · Ledgers and immutability**
+  - **Learn:** DDIA ch. 11, "State, streams, and immutability". *Try:* sketch `stock_movements` on paper; compute a balance from it.
+  - **SQL:** pgx Modifying
+  - **DSA:** Single Number (easy), bit tricks
+- [ ] **Day 25 · Constraints in Postgres**
+  - **Learn:** [PostgreSQL: Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html). *Try:* `CHECK (on_hand >= 0)` and watch an insert fail.
+  - **SQL:** pgx Modifying
+  - **DSA:** Number of 1 Bits (easy)
+- [ ] **Day 26 · Lost updates**
+  - **Learn:** DDIA ch. 7, "Preventing lost updates". *Try:* in two `psql` windows, reproduce a lost update by hand.
+  - **SQL:** pgx Modifying
+  - **DSA:** Counting Bits (easy)
+- [ ] **Day 27 · Row locks and deadlocks**
+  - **Learn:** [PostgreSQL: Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html). *Try:* cause a deadlock in two `psql` windows, then avoid it by lock order.
+  - **SQL:** pgx Modifying
+  - **DSA:** Missing Number (easy)
+- [ ] **Day 28 · Idempotency keys**
+  - **Learn:** [Brandur: Idempotency keys](https://brandur.org/idempotency-keys). *Try:* design the `idempotency_keys` table.
+  - **SQL:** pgx Modifying
+  - **DSA:** Reverse Bits (easy)
+- [ ] **Day 29 · `INSERT ... ON CONFLICT`**
+  - **Learn:** [PostgreSQL: INSERT](https://www.postgresql.org/docs/current/sql-insert.html). *Try:* insert the same key twice; check what each returns.
+  - **SQL:** pgx Modifying
+  - **DSA:** Happy Number (easy)
+- [ ] **Day 30 · Sequences and gapless numbers**
+  - **Learn:** [PostgreSQL: CREATE SEQUENCE](https://www.postgresql.org/docs/current/sql-createsequence.html), Notes. *Try:* show a sequence gap after a rollback.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Plus One (easy)
+- [ ] **Day 31 · Aggregates and state machines**
+  - **Learn:** Cosmic Python [ch. 7](https://www.cosmicpython.com/book/chapter_07_aggregate.html). *Try:* a transition table for `Shift`.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Maximum Subarray (medium) — your first medium
+- [ ] **Day 32 · Aggregate functions and `FILTER`**
+  - **Learn:** [PostgreSQL: Aggregate functions](https://www.postgresql.org/docs/current/functions-aggregate.html). *Try:* cash vs card totals in one query.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Group Anagrams (medium)
+- [ ] **Day 33 · Write skew and phantoms**
+  - **Learn:** DDIA ch. 7, "Write skew and phantoms". *Try:* explain how two parallel refunds could exceed the sold quantity.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Top K Frequent Elements (medium)
+- [ ] **Day 34 · Splitting money exactly**
+  - **Learn:** [Largest remainder method](https://en.wikipedia.org/wiki/Largest_remainder_method). *Try:* split 10,000 so'm across 3 lines with no tiyin lost.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Product of Array Except Self (medium)
+
+## Phase B · days 35–54
+
+Build slices 7–11 after these days. Days 46–49 start React, which the back-office needs from slice 8.
+
+- [ ] **Day 35 · Multi-tenancy models**
+  - **Learn:** [AWS: Multi-tenant isolation with PostgreSQL RLS](https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security/). *Try:* list the pros and cons of shared schema vs schema per tenant.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Encode and Decode Strings (medium, premium)
+- [ ] **Day 36 · Row Level Security**
+  - **Learn:** [PostgreSQL: Row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). *Try:* a policy with `FORCE`; check that the table owner is also filtered.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Longest Consecutive Sequence (medium)
+- [ ] **Day 37 · `contextvars`**
+  - **Learn:** [Python `contextvars`](https://docs.python.org/3/library/contextvars.html). *Try:* show two concurrent tasks keeping different tenant values.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Valid Sudoku (medium)
+- [ ] **Day 38 · Global query filters**
+  - **Learn:** SQLAlchemy [Session events](https://docs.sqlalchemy.org/en/20/orm/session_events.html), "Adding global WHERE / ON criteria". *Try:* a filter that raises when no tenant is set.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Two Sum II (medium)
+- [ ] **Day 39 · Middleware**
+  - **Learn:** [FastAPI: Middleware](https://fastapi.tiangolo.com/tutorial/middleware/). *Try:* a middleware that adds an `X-Request-ID` header.
+  - **SQL:** pgx Aggregation
+  - **DSA:** 3Sum (medium)
+- [ ] **Day 40 · Password storage**
+  - **Learn:** [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). *Try:* hash and verify with `argon2-cffi`.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Container With Most Water (medium)
+- [ ] **Day 41 · Sessions and cookies**
+  - **Learn:** [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). *Try:* list the cookie flags you will set and why.
+  - **SQL:** pgx Aggregation
+  - **DSA:** *Learn* sliding window; Longest Substring Without Repeating Characters (medium)
+- [ ] **Day 42 · JWT**
+  - **Learn:** [jwt.io: Introduction](https://jwt.io/introduction). *Try:* create and verify a token; change one byte and watch it fail.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Longest Repeating Character Replacement (medium)
+- [ ] **Day 43 · Refresh token rotation**
+  - **Learn:** [Auth0: Refresh token rotation](https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation). *Try:* draw the reuse-detection flow.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Permutation in String (medium)
+- [ ] **Day 44 · Authorization, RBAC vs ABAC**
+  - **Learn:** [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). *Try:* a role × permission table for owner, manager, cashier.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Min Stack (medium)
+- [ ] **Day 45 · Step-up authentication**
+  - **Learn:** [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html). *Try:* design the manager-PIN approval token.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Evaluate Reverse Polish Notation (medium)
+- [ ] **Day 46 · React: components and props**
+  - **Learn:** [react.dev: Describing the UI](https://react.dev/learn/describing-the-ui). *Try:* a `ProductCard` component.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Daily Temperatures (medium)
+- [ ] **Day 47 · React: state and effects**
+  - **Learn:** [react.dev: Managing state](https://react.dev/learn/managing-state). *Try:* a cart with add and remove.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Generate Parentheses (medium)
+- [ ] **Day 48 · TypeScript basics**
+  - **Learn:** [TS handbook: Everyday types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html). *Try:* type the cart from day 47.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Car Fleet (medium)
+- [ ] **Day 49 · TanStack Query**
+  - **Learn:** [TanStack Query: Overview](https://tanstack.com/query/latest/docs/framework/react/overview). *Try:* load the sales list from your API.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Search a 2D Matrix (medium)
+- [ ] **Day 50 · How B-tree indexes work**
+  - **Learn:** [Use The Index, Luke](https://use-the-index-luke.com/), ch. 1. *Try:* `EXPLAIN` a barcode lookup before and after an index.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Koko Eating Bananas (medium)
+- [ ] **Day 51 · Trigram search**
+  - **Learn:** [pg\_trgm](https://www.postgresql.org/docs/current/pgtrgm.html). *Try:* find "kola" when the product is "Coca-Cola".
+  - **SQL:** pgx Aggregation
+  - **DSA:** Find Minimum in Rotated Sorted Array (medium)
+- [ ] **Day 52 · Data models: JSONB, EAV, trees**
+  - **Learn:** DDIA ch. 2; [ltree](https://www.postgresql.org/docs/current/ltree.html). *Try:* a category tree query with `ltree`.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Search in Rotated Sorted Array (medium)
+- [ ] **Day 53 · Barcodes**
+  - **Learn:** [GS1: Check digit](https://www.gs1.org/services/how-calculate-check-digit-manually). *Try:* an EAN-13 validator with tests.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Time Based Key-Value Store (medium)
+- [ ] **Day 54 · Stock counts and transfers**
+  - **Learn:** [Cycle count](https://en.wikipedia.org/wiki/Cycle_count). *Try:* write the count variance formula with sales happening during the count.
+  - **SQL:** pgx Aggregation
+  - **DSA:** *Review* — redo three problems you found hardest
+
+## Phase C · days 55–66
+
+Build slices 12–14 after these days.
+
+- [ ] **Day 55 · Multi-stage Dockerfiles**
+  - **Learn:** [Docker: Multi-stage builds](https://docs.docker.com/build/building/multi-stage/). *Try:* compare image size before and after.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Reorder List (medium)
+- [ ] **Day 56 · Twelve-Factor App, I–VI**
+  - **Learn:** [12factor.net](https://12factor.net/). *Try:* move every secret into env variables.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Remove Nth Node From End of List (medium)
+- [ ] **Day 57 · Twelve-Factor App, VII–XII**
+  - **Learn:** [12factor.net](https://12factor.net/). *Try:* list where your dev and prod setups still differ.
+  - **SQL:** pgx Aggregation
+  - **DSA:** Copy List with Random Pointer (medium)
+- [ ] **Day 58 · Reverse proxy and TLS**
+  - **Learn:** [Caddy docs](https://caddyserver.com/docs/). *Try:* a Caddyfile that proxies to the app.
+  - **SQL:** pgx Dates
+  - **DSA:** Add Two Numbers (medium)
+- [ ] **Day 59 · GitHub Actions**
+  - **Learn:** [GitHub Actions docs](https://docs.github.com/en/actions). *Try:* a workflow that runs ruff and pytest on every PR.
+  - **SQL:** pgx Dates
+  - **DSA:** Find the Duplicate Number (medium)
+- [ ] **Day 60 · Testcontainers**
+  - **Learn:** [Testcontainers for Python](https://testcontainers-python.readthedocs.io/). *Try:* run your integration tests against a throwaway Postgres.
+  - **SQL:** pgx Dates
+  - **DSA:** LRU Cache (medium) — the same idea as a real cache
+- [ ] **Day 61 · The test pyramid**
+  - **Learn:** [Martin Fowler: The practical test pyramid](https://martinfowler.com/articles/practical-test-pyramid.html). *Try:* sort your tests into unit, integration, end-to-end.
+  - **SQL:** pgx Dates
+  - **DSA:** Lowest Common Ancestor of a BST (medium)
+- [ ] **Day 62 · OWASP Top 10**
+  - **Learn:** [OWASP Top 10](https://owasp.org/www-project-top-ten/). *Try:* mark which items apply to your API today.
+  - **SQL:** pgx Dates
+  - **DSA:** *Learn* BFS, *Grokking* ch. 6; Binary Tree Level Order Traversal (medium)
+- [ ] **Day 63 · CSRF, CSP, security headers**
+  - **Learn:** OWASP [CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [CSP](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html), [HTTP headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html). *Try:* check your site's headers with `curl -I`.
+  - **SQL:** pgx Dates
+  - **DSA:** Binary Tree Right Side View (medium)
+- [ ] **Day 64 · OTP and TOTP**
+  - **Learn:** [OWASP MFA Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html); [RFC 6238](https://datatracker.ietf.org/doc/html/rfc6238), section 4. *Try:* generate codes with `pyotp` and scan the QR with an authenticator app.
+  - **SQL:** pgx Dates
+  - **DSA:** Count Good Nodes in Binary Tree (medium)
+- [ ] **Day 65 · Rate limiting algorithms**
+  - **Learn:** Alex Xu, *System Design Interview* vol. 1, ch. 4. *Try:* a sliding-window limiter in Redis.
+  - **SQL:** pgx Dates
+  - **DSA:** Validate Binary Search Tree (medium)
+- [ ] **Day 66 · Structured logs and error tracking**
+  - **Learn:** [structlog](https://www.structlog.org/), [Sentry for Python](https://docs.sentry.io/platforms/python/). *Try:* JSON logs that include the request ID.
+  - **SQL:** pgx Dates
+  - **DSA:** Kth Smallest Element in a BST (medium)
+
+## Phase D · days 67–89
+
+Build slices 15–19 after these days.
+
+- [ ] **Day 67 · ACID and isolation levels**
+  - **Learn:** DDIA ch. 7, first half. *Try:* define each ACID letter in one sentence of your own.
+  - **SQL:** pgx Dates
+  - **DSA:** Construct Binary Tree from Preorder and Inorder (medium)
+- [ ] **Day 68 · Isolation anomalies in Postgres**
+  - **Learn:** [PostgreSQL: Transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html); [Hermitage](https://martin.kleppmann.com/2014/11/25/hermitage-testing-the-i-in-acid.html). *Try:* reproduce a non-repeatable read in two `psql` windows.
+  - **SQL:** pgx Dates
+  - **DSA:** K Closest Points to Origin (medium)
+- [ ] **Day 69 · MVCC internals**
+  - **Learn:** Rogov, [PostgreSQL 14 Internals](https://postgrespro.com/community/books/internals), Part I. *Try:* look at `xmin` and `xmax` before and after an update.
+  - **SQL:** pgx Dates
+  - **DSA:** Kth Largest Element in an Array (medium)
+- [ ] **Day 70 · Lock internals**
+  - **Learn:** *PostgreSQL 14 Internals*, Part III. *Try:* watch `pg_locks` while two transactions wait.
+  - **SQL:** pgx Dates
+  - **DSA:** Task Scheduler (medium)
+- [ ] **Day 71 · Talk: transactions**
+  - **Learn:** [Kleppmann, "Transactions: myths, surprises and opportunities"](https://martin.kleppmann.com/2015/09/26/transactions-at-strange-loop.html). *Try:* write down the three ideas that surprised you.
+  - **SQL:** pgx Dates
+  - **DSA:** Design Twitter (medium)
+- [ ] **Day 72 · Load testing**
+  - **Learn:** [Locust quickstart](https://docs.locust.io/en/stable/quickstart.html). *Try:* 10 users hitting `/health`; read p95.
+  - **SQL:** pgx Strings
+  - **DSA:** *Learn* backtracking (NeetCode video); Subsets (medium)
+- [ ] **Day 73 · Storage engines and indexes**
+  - **Learn:** DDIA ch. 3. *Try:* explain B-tree vs LSM-tree in two sentences.
+  - **SQL:** pgx Strings
+  - **DSA:** Combination Sum (medium)
+- [ ] **Day 74 · `EXPLAIN ANALYZE`**
+  - **Learn:** [PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html). *Try:* find a sequential scan in one of your queries and remove it.
+  - **SQL:** pgx Strings
+  - **DSA:** Permutations (medium)
+- [ ] **Day 75 · Index types**
+  - **Learn:** [PostgreSQL: Indexes](https://www.postgresql.org/docs/current/indexes.html). *Try:* one partial index and one covering index with `INCLUDE`.
+  - **SQL:** pgx Strings
+  - **DSA:** Subsets II (medium)
+- [ ] **Day 76 · N+1 queries**
+  - **Learn:** [SQLAlchemy: Relationship loading](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html). *Try:* count queries for a sales list before and after `selectinload`.
+  - **SQL:** pgx Strings
+  - **DSA:** Combination Sum II (medium)
+- [ ] **Day 77 · Window functions**
+  - **Learn:** [PostgreSQL: Window functions](https://www.postgresql.org/docs/current/tutorial-window.html). *Try:* a running total of daily revenue.
+  - **SQL:** pgx Strings
+  - **DSA:** Word Search (medium)
+- [ ] **Day 78 · Offset vs keyset pagination**
+  - **Learn:** [Use The Index, Luke: Paging through results](https://use-the-index-luke.com/sql/partial-results/fetch-next-page). *Try:* time page 10,000 both ways.
+  - **SQL:** pgx Strings
+  - **DSA:** Palindrome Partitioning (medium)
+- [ ] **Day 79 · Partitioning**
+  - **Learn:** [PostgreSQL: Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html). *Try:* a sales table partitioned by month.
+  - **SQL:** pgx Strings
+  - **DSA:** Letter Combinations of a Phone Number (medium)
+- [ ] **Day 80 · Profiling**
+  - **Learn:** [py-spy](https://github.com/benfred/py-spy), [memray](https://github.com/bloomberg/memray). *Try:* a flame graph of one slow endpoint.
+  - **SQL:** pgx Recursive
+  - **DSA:** Implement Trie (medium)
+- [ ] **Day 81 · Caching strategies**
+  - **Learn:** [AWS: Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/). *Try:* list which of your reads are safe to cache and for how long.
+  - **SQL:** pgx Recursive
+  - **DSA:** Design Add and Search Words Data Structure (medium)
+- [ ] **Day 82 · Queues vs logs**
+  - **Learn:** DDIA ch. 11, "Transmitting event streams". *Try:* explain when you'd choose RabbitMQ and when Kafka.
+  - **SQL:** pgx Recursive
+  - **DSA:** *Learn* graphs and DFS (NeetCode video); Number of Islands (medium)
+- [ ] **Day 83 · Celery tasks**
+  - **Learn:** [Celery: Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html). *Try:* a task with retries and `acks_late`.
+  - **SQL:** Recyclable and Low Fat Products
+  - **DSA:** Max Area of Island (medium)
+- [ ] **Day 84 · RabbitMQ acks and dead letters**
+  - **Learn:** RabbitMQ [Acknowledgements](https://www.rabbitmq.com/docs/confirms), [DLX](https://www.rabbitmq.com/docs/dlx). *Try:* send a poison message to a DLQ.
+  - **SQL:** Find Customer Referee
+  - **DSA:** Clone Graph (medium)
+- [ ] **Day 85 · Retries, backoff, jitter**
+  - **Learn:** [AWS: Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/). *Try:* a retry helper with full jitter.
+  - **SQL:** Big Countries
+  - **DSA:** Rotting Oranges (medium)
+- [ ] **Day 86 · Enqueue after commit**
+  - **Learn:** [Brandur: Transactionally staged job drains](https://brandur.org/job-drain). *Try:* show a task that ran for a rolled-back transaction, then fix it.
+  - **SQL:** Article Views I
+  - **DSA:** Pacific Atlantic Water Flow (medium)
+- [ ] **Day 87 · Distributed locks**
+  - **Learn:** [Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html). *Try:* explain why stock uses a DB lock, not Redis.
+  - **SQL:** Invalid Tweets
+  - **DSA:** Surrounded Regions (medium)
+- [ ] **Day 88 · Connection pooling**
+  - **Learn:** [PgBouncer: Features](https://www.pgbouncer.org/features.html), [SQLAlchemy: Pooling](https://docs.sqlalchemy.org/en/20/core/pooling.html). *Try:* calculate workers × pool size against `max_connections`.
+  - **SQL:** Replace Employee ID With The Unique Identifier
+  - **DSA:** *Learn* topological sort; Course Schedule (medium)
+- [ ] **Day 89 · Full-text search**
+  - **Learn:** [PostgreSQL: Full text search](https://www.postgresql.org/docs/current/textsearch.html). *Try:* search that finds a Latin name from a Cyrillic query.
+  - **SQL:** Product Sales Analysis I
+  - **DSA:** Course Schedule II (medium)
+
+By day 89 you have solved about 80 NeetCode problems across every core pattern, which covers most coding-interview rounds for backend roles.
+
+**Checkpoint · job-ready.** With days 1–89 learned and slices 1–19 built, you have the base for middle+ backend interviews. Update your resume and start applying; the rest of the list continues alongside.
+
+## Phase E · days 90–98
+
+Build slices 20–24 after these days.
+
+- [ ] **Day 90 · Inventory costing: WAC vs FIFO**
+  - **Learn:** [AccountingCoach: Inventory and COGS](https://www.accountingcoach.com/inventory-and-cost-of-goods-sold/explanation). *Try:* compute WAC after three receipts at different prices.
+  - **SQL:** Customer Who Visited but Did Not Make Any Transactions
+  - **DSA:** Walls and Gates (medium, premium)
+- [ ] **Day 91 · Accounting for developers**
+  - **Learn:** [Modern Treasury, part I](https://www.moderntreasury.com/journal/accounting-for-developers-part-i). *Try:* list the accounts a sale touches.
+  - **SQL:** Rising Temperature
+  - **DSA:** Graph Valid Tree (medium, premium)
+- [ ] **Day 92 · Debits and credits**
+  - **Learn:** [AccountingCoach: Debits and credits](https://www.accountingcoach.com/debits-and-credits/explanation). *Try:* write the entries for a cash sale and a refund.
+  - **SQL:** Average Time of Process per Machine
+  - **DSA:** Number of Connected Components in an Undirected Graph (medium, premium)
+- [ ] **Day 93 · Strategy pattern**
+  - **Learn:** [Refactoring.Guru: Strategy](https://refactoring.guru/design-patterns/strategy). *Try:* one class per promotion type.
+  - **SQL:** Employee Bonus
+  - **DSA:** *Learn* union-find (NeetCode video); Redundant Connection (medium)
+- [ ] **Day 94 · Pure core, effects at the edges**
+  - **Learn:** Gary Bernhardt, ["Boundaries"](https://www.destroyallsoftware.com/talks/boundaries). *Try:* a pricing function with no database access.
+  - **SQL:** Students and Examinations
+  - **DSA:** House Robber (medium)
+- [ ] **Day 95 · Property-based testing**
+  - **Learn:** [Hypothesis docs](https://hypothesis.readthedocs.io/). *Try:* a property: discount never exceeds the line total.
+  - **SQL:** Managers with at Least 5 Direct Reports
+  - **DSA:** House Robber II (medium)
+- [ ] **Day 96 · Immutable money ledgers**
+  - **Learn:** [Square: Books](https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/). *Try:* model loyalty points as a ledger.
+  - **SQL:** Confirmation Rate
+  - **DSA:** Longest Palindromic Substring (medium)
+- [ ] **Day 97 · Credit limits under concurrency**
+  - **Learn:** DDIA ch. 7, "Write skew and phantoms" (reread). *Try:* show two terminals exceeding a credit limit, then fix it with a row lock.
+  - **SQL:** Not Boring Movies
+  - **DSA:** Palindromic Substrings (medium)
+- [ ] **Day 98 · Domain events inside a monolith**
+  - **Learn:** Cosmic Python [ch. 8](https://www.cosmicpython.com/book/chapter_08_events_and_message_bus.html). *Try:* "employee hired" creates a membership through an event.
+  - **SQL:** Average Selling Price
+  - **DSA:** Decode Ways (medium)
+
+## Phase F · days 99–111
+
+Build slices 25–27 after these days.
+
+- [ ] **Day 99 · Local-first software**
+  - **Learn:** [Ink & Switch: Local-first software](https://www.inkandswitch.com/local-first/). *Try:* list what the POS must do with no internet.
+  - **SQL:** Project Employees I
+  - **DSA:** Coin Change (medium)
+- [ ] **Day 100 · PWAs and service workers**
+  - **Learn:** [MDN: Progressive web apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps). *Try:* a page that still loads offline.
+  - **SQL:** Percentage of Users Attended a Contest
+  - **DSA:** Maximum Product Subarray (medium)
+- [ ] **Day 101 · IndexedDB**
+  - **Learn:** [MDN: IndexedDB API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API). *Try:* store and read 1,000 products in the browser.
+  - **SQL:** Queries Quality and Percentage
+  - **DSA:** Word Break (medium)
+- [ ] **Day 102 · Unreliable clocks**
+  - **Learn:** DDIA ch. 8, "Unreliable clocks". *Try:* explain why you store device time and server time separately.
+  - **SQL:** Monthly Transactions I
+  - **DSA:** Longest Increasing Subsequence (medium)
+- [ ] **Day 103 · Write conflicts**
+  - **Learn:** DDIA ch. 5, "Handling write conflicts". *Try:* list the conflicts an offline sale can cause.
+  - **SQL:** Immediate Food Delivery II
+  - **DSA:** Partition Equal Subset Sum (medium)
+- [ ] **Day 104 · Coupling and abstractions**
+  - **Learn:** Cosmic Python [ch. 3](https://www.cosmicpython.com/book/chapter_03_abstractions.html). *Try:* find one cross-module import you should remove.
+  - **SQL:** Game Play Analysis IV
+  - **DSA:** *Learn* 2D dynamic programming; Unique Paths (medium)
+- [ ] **Day 105 · Bounded contexts**
+  - **Learn:** Vlad Khononov, *Learning Domain-Driven Design*, ch. 3. *Try:* draw your modules as bounded contexts.
+  - **SQL:** Number of Unique Subjects Taught by Each Teacher
+  - **DSA:** Longest Common Subsequence (medium)
+- [ ] **Day 106 · Enforcing module boundaries**
+  - **Learn:** [import-linter](https://import-linter.readthedocs.io/). *Try:* one contract that fails on a forbidden import.
+  - **SQL:** User Activity for the Past 30 Days I
+  - **DSA:** Best Time to Buy and Sell Stock with Cooldown (medium)
+- [ ] **Day 107 · The log**
+  - **Learn:** [Jay Kreps: The Log](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying). *Try:* summarise the article in five sentences.
+  - **SQL:** Product Sales Analysis III
+  - **DSA:** Coin Change II (medium)
+- [ ] **Day 108 · Outbox and idempotent consumers**
+  - **Learn:** microservices.io: [Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html), [Idempotent consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html). *Try:* sketch the outbox table and the relay loop.
+  - **SQL:** Classes More Than 5 Students
+  - **DSA:** Target Sum (medium)
+- [ ] **Day 109 · Schema evolution**
+  - **Learn:** DDIA ch. 4. *Try:* write the rules for when an event needs a new version.
+  - **SQL:** Find Followers Count
+  - **DSA:** Interleaving String (medium)
+- [ ] **Day 110 · Kafka design**
+  - **Learn:** [Kafka documentation: Design](https://kafka.apache.org/documentation/#design). *Try:* explain partitions, offsets and consumer groups in your own words.
+  - **SQL:** Biggest Single Number
+  - **DSA:** Edit Distance (medium)
+- [ ] **Day 111 · Events between services**
+  - **Learn:** Cosmic Python [ch. 11](https://www.cosmicpython.com/book/chapter_11_external_events.html). *Try:* list which `sale.*` events other services need.
+  - **SQL:** Customers Who Bought All Products
+  - **DSA:** *Review* — redo three dynamic programming problems
+
+## Phase G · days 112–145
+
+Build slices 28–39 after these days; each service can be built as soon as its days are done.
+
+Hard DSA problems start at day 135. Give each 30 minutes, then the video; solving half of them on your own is a good result.
+
+- [ ] **Day 112 · Stability antipatterns**
+  - **Learn:** Michael Nygard, *Release It!* 2nd ed., ch. 4. *Try:* list three ways a slow payment provider could take down sales.
+  - **SQL:** The Number of Employees Which Report to Each Employee
+  - **DSA:** *Learn* greedy; Jump Game (medium)
+- [ ] **Day 113 · Stability patterns**
+  - **Learn:** *Release It!* ch. 5. *Try:* pick a timeout for each external call.
+  - **SQL:** Primary Department for Each Employee
+  - **DSA:** Jump Game II (medium)
+- [ ] **Day 114 · Circuit breakers**
+  - **Learn:** [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html). *Try:* a breaker with closed, open and half-open states.
+  - **SQL:** Triangle Judgement
+  - **DSA:** Gas Station (medium)
+- [ ] **Day 115 · SSRF**
+  - **Learn:** [OWASP SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). *Try:* reject a webhook URL that resolves to `127.0.0.1`.
+  - **SQL:** Consecutive Numbers
+  - **DSA:** Hand of Straights (medium)
+- [ ] **Day 116 · Commands vs events**
+  - **Learn:** Cosmic Python [ch. 10](https://www.cosmicpython.com/book/chapter_10_commands.html). *Try:* sort five messages into commands and events.
+  - **SQL:** Product Price at a Given Date
+  - **DSA:** Merge Triplets to Form Target Triplet (medium)
+- [ ] **Day 117 · RabbitMQ reliability**
+  - **Learn:** [RabbitMQ: Reliability guide](https://www.rabbitmq.com/docs/reliability). *Try:* list what is lost if the broker restarts.
+  - **SQL:** Last Person to Fit in the Bus
+  - **DSA:** Partition Labels (medium)
+- [ ] **Day 118 · Splitting the monolith**
+  - **Learn:** Sam Newman, *Building Microservices* 2nd ed., ch. 3. *Try:* write the ADR for extracting Notification.
+  - **SQL:** Count Salary Categories
+  - **DSA:** Valid Parenthesis String (medium)
+- [ ] **Day 119 · Django basics**
+  - **Learn:** [Django tutorial](https://docs.djangoproject.com/en/stable/intro/tutorial01/), parts 1–2. *Try:* a `Tenant` model in Django.
+  - **SQL:** Employees Whose Manager Left the Company
+  - **DSA:** *Learn* intervals; Insert Interval (medium)
+- [ ] **Day 120 · Django REST Framework**
+  - **Learn:** [DRF quickstart](https://www.django-rest-framework.org/tutorial/quickstart/). *Try:* a tenants API with filtering.
+  - **SQL:** Exchange Seats
+  - **DSA:** Merge Intervals (medium)
+- [ ] **Day 121 · Strangler fig**
+  - **Learn:** [Martin Fowler: Strangler fig](https://martinfowler.com/bliki/StranglerFigApplication.html); Sam Newman, *Monolith to Microservices*, ch. 3. *Try:* plan moving tenant ownership in three steps.
+  - **SQL:** Movie Rating
+  - **DSA:** Non-overlapping Intervals (medium)
+- [ ] **Day 122 · Splitting the database**
+  - **Learn:** *Monolith to Microservices*, ch. 4. *Try:* decide which tables Platform will own.
+  - **SQL:** Restaurant Growth
+  - **DSA:** Meeting Rooms (easy, premium)
+- [ ] **Day 123 · Sagas**
+  - **Learn:** [microservices.io: Saga](https://microservices.io/patterns/data/saga.html); Chris Richardson, *Microservices Patterns*, ch. 4. *Try:* draw the provisioning saga with compensations.
+  - **SQL:** Friend Requests II: Who Has the Most Friends
+  - **DSA:** Meeting Rooms II (medium, premium)
+- [ ] **Day 124 · JWKS and service tokens**
+  - **Learn:** [RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517), sections 1–4. *Try:* verify a token using a public key from a JWKS endpoint.
+  - **SQL:** Investments in 2016
+  - **DSA:** Rotate Image (medium)
+- [ ] **Day 125 · CQRS**
+  - **Learn:** [Martin Fowler: CQRS](https://martinfowler.com/bliki/CQRS.html); Cosmic Python [ch. 12](https://www.cosmicpython.com/book/chapter_12_cqrs.html). *Try:* design the analytics read model for "today's revenue".
+  - **SQL:** Department Top Three Salaries
+  - **DSA:** Spiral Matrix (medium)
+- [ ] **Day 126 · Column-oriented storage**
+  - **Learn:** DDIA ch. 3, "Column-oriented storage". *Try:* explain why analytics queries love columns.
+  - **SQL:** Fix Names in a Table
+  - **DSA:** Set Matrix Zeroes (medium)
+- [ ] **Day 127 · Contract testing**
+  - **Learn:** [Pact docs](https://docs.pact.io/). *Try:* a consumer pact for `sale.completed.v1`.
+  - **SQL:** Patients With a Condition
+  - **DSA:** Pow(x, n) (medium)
+- [ ] **Day 128 · Public API design**
+  - **Learn:** [Microsoft REST API guidelines](https://github.com/microsoft/api-guidelines). *Try:* review your storefront endpoints against them.
+  - **SQL:** Delete Duplicate Emails
+  - **DSA:** Multiply Strings (medium)
+- [ ] **Day 129 · HTTP caching and CORS**
+  - **Learn:** MDN [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching), [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). *Try:* an `ETag` on the product list.
+  - **SQL:** Second Highest Salary
+  - **DSA:** Detect Squares (medium)
+- [ ] **Day 130 · Webhook security**
+  - **Learn:** [Stripe webhooks docs](https://docs.stripe.com/webhooks). *Try:* verify a signed webhook and reject a replay.
+  - **SQL:** Group Sold Products By The Date
+  - **DSA:** Sum of Two Integers (medium)
+- [ ] **Day 131 · PostGIS**
+  - **Learn:** [PostGIS workshop](https://postgis.net/workshops/postgis-intro/). *Try:* is this point inside the delivery zone?
+  - **SQL:** List the Products Ordered in a Period
+  - **DSA:** Reverse Integer (medium)
+- [ ] **Day 132 · WebSockets and SSE**
+  - **Learn:** [FastAPI: WebSockets](https://fastapi.tiangolo.com/advanced/websockets/); [MDN: Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events). *Try:* push a courier position to a browser.
+  - **SQL:** Find Users With Valid E-Mails
+  - **DSA:** *Learn* Dijkstra (NeetCode video); Network Delay Time (medium)
+- [ ] **Day 133 · Choreography vs orchestration**
+  - **Learn:** *Building Microservices*, ch. 6. *Try:* draw the failed-delivery saga both ways.
+  - **SQL:** Combine Two Tables
+  - **DSA:** Min Cost to Connect All Points (medium)
+- [ ] **Day 134 · End-to-end tests**
+  - **Learn:** [Playwright for Python](https://playwright.dev/python/docs/intro). *Try:* a test that logs in and opens the sales list.
+  - **SQL:** Employees Earning More Than Their Managers
+  - **DSA:** Cheapest Flights Within K Stops (medium)
+- [ ] **Day 135 · Monitoring**
+  - **Learn:** [SRE book: Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/). *Try:* pick the four golden signals for the sale endpoint.
+  - **SQL:** Duplicate Emails
+  - **DSA:** Reconstruct Itinerary (hard)
+- [ ] **Day 136 · SLOs and alerting**
+  - **Learn:** [SRE book: SLOs](https://sre.google/sre-book/service-level-objectives/), [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/). *Try:* write an SLO for sale completion.
+  - **SQL:** Customers Who Never Order
+  - **DSA:** Swim in Rising Water (hard)
+- [ ] **Day 137 · OpenTelemetry**
+  - **Learn:** [OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/). *Try:* one trace across two services.
+  - **SQL:** Nth Highest Salary
+  - **DSA:** Alien Dictionary (hard, premium)
+- [ ] **Day 138 · Postmortems**
+  - **Learn:** [SRE book: Postmortem culture](https://sre.google/sre-book/postmortem-culture/). *Try:* a postmortem for a bug you had.
+  - **SQL:** Rank Scores
+  - **DSA:** Word Ladder (hard)
+- [ ] **Day 139 · Kubernetes concepts**
+  - **Learn:** [Kubernetes concepts](https://kubernetes.io/docs/concepts/). *Try:* run the app in k3d as a Deployment with a Service.
+  - **SQL:** Department Highest Salary
+  - **DSA:** Longest Increasing Path in a Matrix (hard)
+- [ ] **Day 140 · Helm**
+  - **Learn:** [Helm quickstart](https://helm.sh/docs/intro/quickstart/). *Try:* turn your manifests into a chart.
+  - **SQL:** Game Play Analysis I
+  - **DSA:** Distinct Subsequences (hard)
+- [ ] **Day 141 · Deployment strategies**
+  - **Learn:** Martin Fowler: [Blue-green](https://martinfowler.com/bliki/BlueGreenDeployment.html), [Canary](https://martinfowler.com/bliki/CanaryRelease.html), [Parallel change](https://martinfowler.com/bliki/ParallelChange.html). *Try:* plan a column rename in three releases.
+  - **SQL:** Swap Salary
+  - **DSA:** Burst Balloons (hard)
+- [ ] **Day 142 · Tamper-evident logs**
+  - **Learn:** [Hash chain](https://en.wikipedia.org/wiki/Hash_chain). *Try:* a chain of five records and a verifier that spots a change.
+  - **SQL:** Human Traffic of Stadium (hard)
+  - **DSA:** Regular Expression Matching (hard)
+- [ ] **Day 143 · Safe file uploads**
+  - **Learn:** [AWS S3: Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html); [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html). *Try:* upload to MinIO with a presigned URL.
+  - **SQL:** Trips and Users (hard)
+  - **DSA:** Trapping Rain Water (hard)
+- [ ] **Day 144 · CPU work off the event loop**
+  - **Learn:** *Fluent Python* ch. 19. *Try:* resize images in a process pool.
+  - **SQL (own data):** running stock balance per variant from `stock_movements` with a window function
+  - **DSA:** Minimum Window Substring (hard)
+- [ ] **Day 145 · Eventual consistency and correctness**
+  - **Learn:** DDIA ch. 12, "Aiming for correctness". *Try:* design a nightly reconciliation for marketplace stock.
+  - **SQL (own data):** rows where `stock_levels` disagrees with the sum of movements
+  - **DSA:** Sliding Window Maximum (hard)
+
+## Phase H · days 146–157
+
+Build slices 40–47 after these days.
+
+SQL now runs on your own project's tables; each task matches the day's ERP topic.
+
+- [ ] **Day 146 · General ledger design**
+  - **Learn:** [Modern Treasury: Accounting for developers](https://www.moderntreasury.com/journal/accounting-for-developers-part-i) (reread with GL in mind). *Try:* a chart of accounts for one shop.
+  - **SQL:** trial balance — total debit and credit per account
+  - **DSA:** Largest Rectangle in Histogram (hard)
+- [ ] **Day 147 · Constraint triggers**
+  - **Learn:** [PostgreSQL: CREATE TRIGGER](https://www.postgresql.org/docs/current/sql-createtrigger.html). *Try:* a deferred trigger that rejects an unbalanced entry at commit.
+  - **SQL:** find unbalanced journal entries with `HAVING`
+  - **DSA:** Median of Two Sorted Arrays (hard)
+- [ ] **Day 148 · Installment schedules**
+  - **Learn:** [Investopedia: Amortization](https://www.investopedia.com/terms/a/amortization.asp). *Try:* a 6-month schedule in `Decimal` that sums exactly.
+  - **SQL:** an installment schedule with `generate_series`
+  - **DSA:** Merge k Sorted Lists (hard)
+- [ ] **Day 149 · Bills of materials and recursive queries**
+  - **Learn:** [Bill of materials](https://en.wikipedia.org/wiki/Bill_of_materials); [PostgreSQL: WITH queries](https://www.postgresql.org/docs/current/queries-with.html). *Try:* sketch a two-level BOM.
+  - **SQL:** explode a multi-level BOM with a recursive CTE
+  - **DSA:** Reverse Nodes in k-Group (hard)
+- [ ] **Day 150 · Forecast accuracy**
+  - **Learn:** [Forecasting: Principles and Practice](https://otexts.com/fpp3/), ch. 5. *Try:* compute WAPE for a naive forecast.
+  - **SQL:** daily sales with zero-sales days filled in
+  - **DSA:** Binary Tree Maximum Path Sum (hard)
+- [ ] **Day 151 · Exponential smoothing**
+  - **Learn:** *fpp3*, ch. 8. *Try:* smooth a week of fake daily sales.
+  - **SQL:** 7-day moving average of sales with a window frame
+  - **DSA:** Serialize and Deserialize Binary Tree (hard)
+- [ ] **Day 152 · Reorder point and safety stock**
+  - **Learn:** [Reorder point](https://en.wikipedia.org/wiki/Reorder_point), [Safety stock](https://en.wikipedia.org/wiki/Safety_stock). *Try:* the reorder point for one product.
+  - **SQL:** average daily demand per variant over the last 28 days
+  - **DSA:** Find Median from Data Stream (hard)
+- [ ] **Day 153 · Workflow patterns**
+  - **Learn:** [Workflow Patterns](http://www.workflowpatterns.com/). *Try:* find which patterns your approvals already use.
+  - **SQL:** open approvals per approver with `FILTER`
+  - **DSA:** N-Queens (hard)
+- [ ] **Day 154 · Refactoring principles**
+  - **Learn:** Martin Fowler, *Refactoring* 2nd ed., ch. 2. *Try:* list three state machines that could share one engine.
+  - **SQL:** top 3 products per location with `ROW_NUMBER`
+  - **DSA:** Word Search II (hard)
+- [ ] **Day 155 · Values that change over time**
+  - **Learn:** Martin Fowler's "Effectivity" and "Temporal property" patterns. *Try:* model a salary change that takes effect mid-month.
+  - **SQL:** salary in effect on a given date (`DISTINCT ON` or `LATERAL`)
+  - **DSA:** Minimum Interval to Include Each Query (hard)
+- [ ] **Day 156 · Templates and PDFs**
+  - **Learn:** [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/), [WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/). *Try:* render a receipt as a PDF.
+  - **SQL:** AR aging buckets with `CASE` and date arithmetic
+  - **DSA:** *Review* — arrays, hashing, two pointers
+- [ ] **Day 157 · Localisation**
+  - **Learn:** [Babel](https://babel.pocoo.org/). *Try:* format one amount in uz-Latn, uz-Cyrl and ru.
+  - **SQL:** each category's share of revenue with a window `SUM`
+  - **DSA:** *Review* — sliding window and stacks
+
+That completes the NeetCode 150.
+
+## Phase I · days 158–182
+
+Build slices 48–55 after these days. Days 158–172 are data engineering, days 173–182 are ML and AI.
+
+DSA turns into review and mock interviews. *Review* = redo two problems of that pattern without notes. *Mock* = two random mediums in 45 minutes, explaining your thinking out loud.
+
+- [ ] **Day 158 · Batch processing**
+  - **Learn:** DDIA ch. 10. *Try:* explain MapReduce with a sales-by-day example.
+  - **SQL:** each customer's first-purchase month (cohorts)
+  - **DSA:** *Review* — binary search
+- [ ] **Day 159 · Stream processing**
+  - **Learn:** DDIA ch. 11, second half. *Try:* list what changes when sales arrive late.
+  - **SQL:** monthly retention table by cohort
+  - **DSA:** *Review* — linked lists
+- [ ] **Day 160 · Storage for data engineering**
+  - **Learn:** Joe Reis and Matt Housley, *Fundamentals of Data Engineering*, ch. 6. *Try:* compare a warehouse, a lake and a lakehouse in a table.
+  - **SQL:** RFM scores with `NTILE`
+  - **DSA:** *Mock*
+- [ ] **Day 161 · Ingestion**
+  - **Learn:** *Fundamentals of Data Engineering*, ch. 7. *Try:* decide batch vs streaming for each source.
+  - **SQL:** ABC analysis with a cumulative revenue share
+  - **DSA:** *Review* — trees
+- [ ] **Day 162 · Apache Iceberg**
+  - **Learn:** [Iceberg docs](https://iceberg.apache.org/docs/latest/). *Try:* create a table with `pyiceberg` and query it with DuckDB.
+  - **SQL:** products often bought together (self-join on receipts)
+  - **DSA:** *Review* — heaps
+- [ ] **Day 163 · Change data capture**
+  - **Learn:** [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html); [PostgreSQL: Logical replication](https://www.postgresql.org/docs/current/logical-replication.html). *Try:* stream product changes to Kafka.
+  - **SQL:** price at the time of each sale with an as-of join
+  - **DSA:** *Mock*
+- [ ] **Day 164 · Airflow**
+  - **Learn:** [Airflow core concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html). *Try:* a DAG that reloads one day's partition.
+  - **SQL:** deduplicate events by `event_id` with `DISTINCT ON`
+  - **DSA:** *Review* — backtracking
+- [ ] **Day 165 · Dimensional modelling**
+  - **Learn:** Ralph Kimball, *The Data Warehouse Toolkit* 3rd ed., ch. 1–2. *Try:* list the facts and dimensions in your sales data.
+  - **SQL:** gaps and islands — consecutive days a product was sold out
+  - **DSA:** *Review* — tries
+- [ ] **Day 166 · Retail sales schema**
+  - **Learn:** *The Data Warehouse Toolkit*, ch. 3. *Try:* draw the star schema for your shop.
+  - **SQL:** median basket size with `percentile_cont`
+  - **DSA:** *Mock*
+- [ ] **Day 167 · dbt**
+  - **Learn:** [dbt docs](https://docs.getdbt.com/docs/introduction). *Try:* one staging model with `not_null` and `unique` tests.
+  - **SQL:** sales by location and category with `ROLLUP`
+  - **DSA:** *Review* — graphs
+- [ ] **Day 168 · Spark tuning**
+  - **Learn:** *Learning Spark* 2nd ed., ch. 7. *Try:* find the skewed key in a sales aggregate.
+  - **SQL:** sales per weekday as columns with `FILTER`
+  - **DSA:** *Review* — advanced graphs
+- [ ] **Day 169 · Structured Streaming**
+  - **Learn:** *Learning Spark*, ch. 8; [Spark Structured Streaming guide](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html). *Try:* sales per minute from Kafka.
+  - **SQL:** query product attributes in `JSONB`
+  - **DSA:** *Mock*
+- [ ] **Day 170 · Event time and watermarks**
+  - **Learn:** Akidau et al., *Streaming Systems*, ch. 2–3. *Try:* explain what a 10-minute watermark drops.
+  - **SQL:** ranked full-text product search
+  - **DSA:** *Review* — 1D dynamic programming
+- [ ] **Day 171 · Schema compatibility**
+  - **Learn:** [Confluent: Schema evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html). *Try:* classify three event changes as backward-compatible or not.
+  - **SQL:** full category path with a recursive CTE
+  - **DSA:** *Review* — 2D dynamic programming
+- [ ] **Day 172 · Data lineage**
+  - **Learn:** [OpenLineage docs](https://openlineage.io/docs/). *Try:* trace where Gold revenue comes from.
+  - **SQL:** `EXPLAIN` your slowest report, add an index, compare
+  - **DSA:** *Mock*
+- [ ] **Day 173 · Features and data leakage**
+  - **Learn:** Chip Huyen, *Designing Machine Learning Systems*, ch. 5. *Try:* find one leaky feature in a churn idea.
+  - **SQL:** last 3 sales per customer with `LATERAL`
+  - **DSA:** *Review* — greedy
+- [ ] **Day 174 · Model evaluation**
+  - **Learn:** *Designing Machine Learning Systems*, ch. 6. *Try:* a time-based train/test split.
+  - **SQL:** cashiers whose refund rate is unusually high
+  - **DSA:** *Review* — intervals
+- [ ] **Day 175 · Deployment and monitoring**
+  - **Learn:** *Designing Machine Learning Systems*, ch. 7–8. *Try:* choose batch vs online prediction for the forecast.
+  - **SQL:** days between purchases per customer with `LAG`
+  - **DSA:** *Mock*
+- [ ] **Day 176 · Continual learning**
+  - **Learn:** *Designing Machine Learning Systems*, ch. 9. *Try:* define when the forecast model gets retrained.
+  - **SQL:** churn label — no purchase in 60 days
+  - **DSA:** *Review* — math and geometry
+- [ ] **Day 177 · Collaborative filtering**
+  - **Learn:** Hu, Koren and Volinsky, "Collaborative Filtering for Implicit Feedback Datasets" (2008); [implicit](https://github.com/benfred/implicit). *Try:* train ALS on fake baskets.
+  - **SQL:** conversion per A/B variant
+  - **DSA:** *Review* — bit manipulation
+- [ ] **Day 178 · Ranking metrics**
+  - **Learn:** [Discounted cumulative gain](https://en.wikipedia.org/wiki/Discounted_cumulative_gain). *Try:* compute NDCG@10 by hand for one list.
+  - **SQL:** split events into sessions with a 30-minute gap
+  - **DSA:** *Mock*
+- [ ] **Day 179 · A/B testing**
+  - **Learn:** Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments*, part I. *Try:* compute the sample size for a 2% lift.
+  - **SQL:** a materialized view for daily KPIs and its refresh
+  - **DSA:** *Review* — your three weakest patterns
+- [ ] **Day 180 · Retrieval-augmented generation**
+  - **Learn:** [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401); Chip Huyen, *AI Engineering*, ch. 6. *Try:* answer three questions from your help pages with retrieved chunks.
+  - **SQL:** check partition pruning with `EXPLAIN` on partitioned sales
+  - **DSA:** *Mock*
+- [ ] **Day 181 · Building agents**
+  - **Learn:** [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents). *Try:* connect your MCP server to an agent that drafts a PO.
+  - **SQL:** the same query as two tenants under RLS
+  - **DSA:** *Mock*
+- [ ] **Day 182 · LLM security**
+  - **Learn:** [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/). *Try:* a prompt-injection test against your assistant.
+  - **SQL:** write your own cheat sheet of the ten queries you use most
+  - **DSA:** *Mock*
