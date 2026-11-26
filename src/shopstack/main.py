@@ -20,6 +20,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     yield
 
+    # close db connection
+    app.state.engine.dispose()
 
     print("Stopping lifespan")
 

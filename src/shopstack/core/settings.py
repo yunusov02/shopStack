@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     DB_HOST: str
     DB_PORT: int
 
+
+    REDIS_USER: str
+    REDIS_PASSWORD: str
+    REDIS_HOST: str
+    REDIS_PORT: int
+
     def get_database_url(self):
         return f"postgresql+asyncpg://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
 

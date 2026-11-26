@@ -1,17 +1,35 @@
-# id, tenant_id, name text, price numeric(14,2) CHECK (price >= 0)
 import uuid
 from decimal import Decimal
 
+from sqlalchemy import CheckConstraint, ForeignKey, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from shopstack.db.base import Base
+from shopstack.db.base import BaseModel
 
 
-class Catalog(Base):
-    __tablename__ = "catalog"
+class Product(BaseModel):
+    __tablename__ = "products"
 
     tenant_id: Mapped[uuid.UUID] = mapped_column("tenant_id")
     name: Mapped[str] = mapped_column("name")
-    text: Mapped[str] = mapped_column("text")
-    price: Mapped[Decimal] = mapped_column("price")
+    price: Mapped[Numeric] = mapped_column(
+        Numeric(14, 2), 
+        CheckConstraint("price >= 0", name="chk_price_positive")
+    )
+
+
+
+
+class BarCodes(BaseModel):
+
+    __tablename__ = "barcodes"
+
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "code", name="uc_tenant_id_code"),
+    )
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column("tenant_id")
+    product_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("products.id"))
+    code: Mapped[str] = mapped_column("code")
+
 

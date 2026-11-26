@@ -809,3 +809,138 @@ DSA turns into review and mock interviews. *Review* = redo two problems of that 
   - **Learn:** [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/). *Try:* a prompt-injection test against your assistant.
   - **SQL:** write your own cheat sheet of the ten queries you use most
   - **DSA:** *Mock*
+
+## Phase J · days 183–214
+
+AI engineering, added after everything else. Build slices 56–63 after these days. SQL tasks now run on the tables Phase J creates (`llm_calls`, `eval_results`, `product_embeddings`, `agent_runs`); DSA stays in review and mock mode.
+
+- [ ] **Day 183 · How LLMs work and how to call them**
+  - **Learn:** Chip Huyen, *AI Engineering*, ch. 1–2. *Try:* call the Claude API and print input and output tokens.
+  - **SQL:** create `llm_calls`; total cost per day
+  - **DSA:** *Mock*
+- [ ] **Day 184 · MCP concepts**
+  - **Learn:** [Model Context Protocol docs](https://modelcontextprotocol.io/). *Try:* run `shop_mcp_server.py` and call each tool in MCP Inspector.
+  - **SQL:** tool-call counts per tool from a log table
+  - **DSA:** *Review* — arrays and hashing
+- [ ] **Day 185 · MCP servers in production**
+  - **Learn:** [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (transports, auth). *Try:* a token that limits the server to one tenant.
+  - **SQL:** orders created by agents vs by people, per day
+  - **DSA:** *Review* — two pointers
+- [ ] **Day 186 · Connecting to Claude and ChatGPT**
+  - **Learn:** [Claude: Custom connectors with remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). *Try:* add your server as a connector and order through chat.
+  - **SQL:** idempotency keys used more than once by agents
+  - **DSA:** *Mock*
+- [ ] **Day 187 · Prompt engineering**
+  - **Learn:** *AI Engineering*, ch. 5. *Try:* three prompt versions for one product description.
+  - **SQL:** products that still have no description
+  - **DSA:** *Review* — sliding window
+- [ ] **Day 188 · Tool use and structured output**
+  - **Learn:** [Claude docs: Tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview). *Try:* get JSON that matches a Pydantic schema.
+  - **SQL:** a `CHECK` constraint that validates a `jsonb` field
+  - **DSA:** *Review* — stacks
+- [ ] **Day 189 · Batch generation and cost**
+  - **Learn:** [Claude docs: Batch processing](https://docs.claude.com/en/docs/build-with-claude/batch-processing). *Try:* generate 100 descriptions in Celery; record the cost.
+  - **SQL:** cost per tenant and per feature this month
+  - **DSA:** *Mock*
+- [ ] **Day 190 · Human review**
+  - **Learn:** *AI Engineering*, ch. 10 (user feedback). *Try:* an approve/reject screen for drafts.
+  - **SQL:** approval rate per prompt version
+  - **DSA:** *Review* — binary search
+- [ ] **Day 191 · Why evals**
+  - **Learn:** [Hamel Husain: Your AI product needs evals](https://hamel.dev/blog/posts/evals/). *Try:* write 20 golden examples.
+  - **SQL:** `eval_results` table; pass rate per run
+  - **DSA:** *Review* — linked lists
+- [ ] **Day 192 · Evaluation methodology**
+  - **Learn:** *AI Engineering*, ch. 3. *Try:* code checks for length and banned claims.
+  - **SQL:** compare two eval runs with a `FULL JOIN`
+  - **DSA:** *Mock*
+- [ ] **Day 193 · LLM-as-judge**
+  - **Learn:** *AI Engineering*, ch. 4. *Try:* a judge prompt with a rubric; compare it with your own labels.
+  - **SQL:** agreement rate between the judge and you
+  - **DSA:** *Review* — trees
+- [ ] **Day 194 · Evals in CI**
+  - **Learn:** your slice 58 spec. *Try:* make CI fail when the pass rate drops.
+  - **SQL:** cases that passed last run and fail now
+  - **DSA:** *Review* — heaps
+- [ ] **Day 195 · Embeddings**
+  - **Learn:** *AI Engineering*, ch. 6 (retrieval part). *Try:* embed 50 products and look at nearest neighbours.
+  - **SQL:** top 5 similar products with the pgvector `<=>` operator
+  - **DSA:** *Mock*
+- [ ] **Day 196 · Vector indexes**
+  - **Learn:** [pgvector](https://github.com/pgvector/pgvector) (HNSW vs IVFFlat). *Try:* an HNSW index; compare speed and recall.
+  - **SQL:** `EXPLAIN` a vector query with and without the index
+  - **DSA:** *Review* — graphs
+- [ ] **Day 197 · Hybrid search**
+  - **Learn:** [Anthropic: Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval). *Try:* merge full-text and vector results with RRF.
+  - **SQL:** RRF in one query with two CTEs
+  - **DSA:** *Review* — backtracking
+- [ ] **Day 198 · Retrieval metrics**
+  - **Learn:** recall@k and MRR (*AI Engineering*, ch. 6). *Try:* label 30 queries.
+  - **SQL:** recall@5 from a results table
+  - **DSA:** *Mock*
+- [ ] **Day 199 · Streaming responses**
+  - **Learn:** [Claude docs: Streaming](https://docs.claude.com/en/docs/build-with-claude/streaming). *Try:* print tokens as they arrive.
+  - **SQL:** p95 time to first token from `llm_calls`
+  - **DSA:** *Review* — 1D dynamic programming
+- [ ] **Day 200 · SSE from FastAPI to React**
+  - **Learn:** [FastAPI: StreamingResponse](https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse); [MDN: Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events). *Try:* a streaming chat box.
+  - **SQL:** messages per conversation: average and p95
+  - **DSA:** *Review* — 2D dynamic programming
+- [ ] **Day 201 · Chat with tools**
+  - **Learn:** [Claude docs: Tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview) (multi-turn). *Try:* a chat that checks stock with a tool.
+  - **SQL:** products customers ask about most in chat
+  - **DSA:** *Mock*
+- [ ] **Day 202 · Budgets and rate limits**
+  - **Learn:** your slice 60 spec. *Try:* stop answering when a tenant's budget runs out.
+  - **SQL:** tenants above 80% of this month's AI budget
+  - **DSA:** *Review* — greedy
+- [ ] **Day 203 · Agent design**
+  - **Learn:** [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents). *Try:* decide whether reordering needs an agent or a fixed workflow.
+  - **SQL:** replenishment suggestions joined with current stock
+  - **DSA:** *Review* — intervals
+- [ ] **Day 204 · Safe actions**
+  - **Learn:** [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) (excessive agency). *Try:* an agent that drafts a PO and waits for approval.
+  - **SQL:** agent actions waiting for approval
+  - **DSA:** *Mock*
+- [ ] **Day 205 · Prompt injection**
+  - **Learn:** [Simon Willison: Prompt injection series](https://simonwillison.net/series/prompt-injection/). *Try:* a product description that tries to give the agent orders.
+  - **SQL:** find suspicious instructions in product texts
+  - **DSA:** *Review* — tries
+- [ ] **Day 206 · Agent reliability**
+  - **Learn:** your slice 61 spec. *Try:* step limit, timeout, resume after a crash.
+  - **SQL:** agent runs by outcome and average steps
+  - **DSA:** *Review* — advanced graphs
+- [ ] **Day 207 · LLM observability**
+  - **Learn:** [OpenTelemetry: GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/). *Try:* one trace per chat turn.
+  - **SQL:** the 10 slowest LLM calls with their prompt version
+  - **DSA:** *Mock*
+- [ ] **Day 208 · Prompt versioning**
+  - **Learn:** your slice 62 spec. *Try:* load prompts by name and version.
+  - **SQL:** eval pass rate per prompt version
+  - **DSA:** *Review* — math and geometry
+- [ ] **Day 209 · Cutting cost**
+  - **Learn:** [Claude docs: Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); *AI Engineering*, ch. 9. *Try:* turn on caching and measure.
+  - **SQL:** cost saved by caching per day
+  - **DSA:** *Review* — bit manipulation
+- [ ] **Day 210 · Model routing**
+  - **Learn:** *AI Engineering*, ch. 10 (routing). *Try:* a small model for simple questions; check with evals.
+  - **SQL:** share of requests and cost per model
+  - **DSA:** *Mock*
+- [ ] **Day 211 · When to fine-tune**
+  - **Learn:** *AI Engineering*, ch. 7. *Try:* write the prompting vs RAG vs fine-tuning ADR.
+  - **SQL:** training pairs (query → clicked product) from logs
+  - **DSA:** *Review* — your three weakest patterns
+- [ ] **Day 212 · Dataset engineering**
+  - **Learn:** *AI Engineering*, ch. 8. *Try:* clean 500 pairs.
+  - **SQL:** deduplicate pairs with `DISTINCT ON`
+  - **DSA:** *Review* — your three weakest patterns
+- [ ] **Day 213 · LoRA**
+  - **Learn:** [Hu et al., LoRA (2021)](https://arxiv.org/abs/2106.09685), abstract and introduction; [Hugging Face PEFT](https://huggingface.co/docs/peft). *Try:* a small fine-tune in a free notebook.
+  - **SQL:** eval scores before and after the fine-tune
+  - **DSA:** *Mock*
+- [ ] **Day 214 · Your AI case study**
+  - **Learn:** reread your ADRs from slices 56–63. *Try:* write a one-page case study: problem, architecture, evals, numbers.
+  - **SQL:** one query that produces every number in the case study
+  - **DSA:** *Mock*
+
+**Checkpoint · AI engineer.** With Phase J built, your portfolio shows a production system with AI features that are measured, safe and cost-controlled. That is the profile full-stack AI engineer roles look for.
