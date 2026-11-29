@@ -1,15 +1,16 @@
 import datetime
 import uuid
-from dataclasses import Field
 
+from sqlalchemy import DateTime
 from sqlalchemy.orm import DeclarativeBase, mapped_column, Mapped
 from sqlalchemy import func
 
 
 class Base(DeclarativeBase):
-    pass
 
-
+    type_annotation_map = {
+        datetime.datetime: DateTime(timezone=True),
+    }
 
 class BaseModel(Base):
 
@@ -20,11 +21,11 @@ class BaseModel(Base):
     created_at: Mapped[datetime.datetime] = mapped_column(
         server_default=func.now(), nullable=False
     )
-    updated_at: Mapped[datetime.datetime] = mapped_column(
-        server_default=func.now(), onupdate=func.now(), nullable=False
-    )
+    # updated_at: Mapped[datetime.datetime] = mapped_column(
+    #     server_default=func.now(), onupdate=func.now(), nullable=False
+    # )
 
-    deleted_at: Mapped[datetime.datetime] = mapped_column(
-        nullable=True
-    )
+    # deleted_at: Mapped[datetime.datetime] = mapped_column(
+    #     nullable=True
+    # )
 

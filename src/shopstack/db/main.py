@@ -9,7 +9,7 @@ from shopstack.core.settings import settings
 
 engine = create_async_engine(
     settings.get_database_url(),
-    echo=True
+    echo=settings.DEBUG
 )
 
 
@@ -29,5 +29,5 @@ def get_session_factory() -> async_sessionmaker[AsyncSession]:
     return async_session
 
 
-SessionDep = Annotated[async_sessionmaker[AsyncSession], Depends(get_session)]
+SessionDep = Annotated[AsyncSession, Depends(get_session)]
 

@@ -8,19 +8,21 @@ from shopstack.db.base import BaseModel
 
 
 class Product(BaseModel):
+
     __tablename__ = "products"
+
+    __table_args__ = (
+        CheckConstraint("price >= 0", name="chk_price_positive"),
+    )
 
     tenant_id: Mapped[uuid.UUID] = mapped_column("tenant_id")
     name: Mapped[str] = mapped_column("name")
-    price: Mapped[Numeric] = mapped_column(
-        Numeric(14, 2), 
-        CheckConstraint("price >= 0", name="chk_price_positive")
-    )
+    price: Mapped[Decimal] = mapped_column(Numeric(14, 2))
 
 
 
 
-class BarCodes(BaseModel):
+class BarCode(BaseModel):
 
     __tablename__ = "barcodes"
 

@@ -28,7 +28,7 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 
-from shopstack.modules.catalog.models import BarCodes, Product
+from shopstack.modules.catalog.models import BarCode, Product
 from shopstack.modules.sales.models import Sale, SaleLine
 
 
