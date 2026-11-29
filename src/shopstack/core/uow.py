@@ -7,6 +7,9 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession
 
 from shopstack.db.main import get_session_factory
 
+from shopstack.modules.catalog.repository import ProductRepository
+from shopstack.modules.sales.repository import SalesRepository
+
 class UnitOfWork:
 
     def __init__(self, session_factory: async_sessionmaker[AsyncSession]) -> None:
@@ -16,8 +19,8 @@ class UnitOfWork:
 
         self.session = self.session_factory()
 
-        # self.products = ProductRepository(self.session)
-        # self.sales = SalesRepository(self.session)
+        self.products = ProductRepository(self.session)
+        self.sales = SalesRepository(self.session)
 
         return self
 
