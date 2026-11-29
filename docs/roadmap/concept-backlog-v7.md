@@ -349,9 +349,9 @@ All events go through Kafka with a versioned envelope (stage 13): `event_id`, `t
 ### Product model
 - [ ] `[CORE]` `Category` tree (ADR: adjacency list, materialized path, `ltree`), `Brand`
 - [ ] `[CORE]` `Product` and `ProductVariant`: the variant is the sellable unit (SKU). ADR for attributes (color, size): EAV, JSONB or separate tables
-- [ ] `[CORE]` **Several barcodes per variant:** a separate `Barcode` table, unique within the tenant, with a type (EAN-13, UPC, QR, internal)
+- [ ] `[CORE]` **Several BarCode per variant:** a separate `Barcode` table, unique within the tenant, with a type (EAN-13, UPC, QR, internal)
 - [ ] `[CORE]` Units of measure; **weighted products:** quantity is `Decimal(12, 3)`
-- [ ] `[CORE]` Parsing scale barcodes (weight or price inside a prefixed EAN-13), check digit validation
+- [ ] `[CORE]` Parsing scale BarCode (weight or price inside a prefixed EAN-13), check digit validation
 - [ ] `[CORE]` Archiving (soft delete): a product that has been sold can never be hard-deleted
 - [ ] `[EXT]` **Bundle:** a set sold together; on sale, components are deducted from stock
 - [ ] `[EXT]` **Kit:** a pre-assembled product with its own stock; the "assemble" operation decreases components and increases the kit. Write the difference from a bundle in an ADR
@@ -1229,7 +1229,7 @@ Rules for part II:
 
 ### Documents
 - [ ] `[CORE]` Document templates per tenant and type (receipt, invoice, PO, contract, payslip, statement): Jinja2 templates with a versioned schema of variables; a rendered document is stored as a snapshot in Media and never re-rendered
-- [ ] `[CORE]` PDF rendering in a worker (library by ADR; fonts for Latin and Cyrillic), barcodes and QR codes on documents
+- [ ] `[CORE]` PDF rendering in a worker (library by ADR; fonts for Latin and Cyrillic), BarCode and QR codes on documents
 - [ ] `[CORE]` Numbering and verification: document number from stage 30; an optional signature or hash printed on the document for verification
 - [ ] `[EXT]` Delivery of documents by email and Telegram through Notification, with Media links
 

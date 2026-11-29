@@ -242,7 +242,7 @@ Build slices 7–11 after these days. Days 46–49 start React, which the back-o
   - **Learn:** DDIA ch. 2; [ltree](https://www.postgresql.org/docs/current/ltree.html). *Try:* a category tree query with `ltree`.
   - **SQL:** pgx Aggregation
   - **DSA:** Search in Rotated Sorted Array (medium)
-- [ ] **Day 53 · Barcodes**
+- [ ] **Day 53 · BarCode**
   - **Learn:** [GS1: Check digit](https://www.gs1.org/services/how-calculate-check-digit-manually). *Try:* an EAN-13 validator with tests.
   - **SQL:** pgx Aggregation
   - **DSA:** Time Based Key-Value Store (medium)

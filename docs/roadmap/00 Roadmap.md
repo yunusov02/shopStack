@@ -209,7 +209,7 @@ One seeded tenant and location, no auth yet. The goal is a correct sale before a
 | 7   | A second shop joins          | A leak test shows shop B's sales       | `Tenant`, `Domain`, tenant middleware, `contextvars`, global filter, RLS `FORCE`                                   | 1     |
 | 8   | Staff log in                 | Anyone can call any endpoint           | `User`, `Membership`, Argon2, Redis session + React back-office, JWT for the POS                                   | 1     |
 | 9   | A cashier can't refund alone | Cashier refunds without a manager      | Permission codes (only existing ones), roles as data, permission dependency, location access, manager PIN approval | 1, 5  |
-| 10  | The catalog grows            | 5,000 seeded products, search is slow  | Categories, variants, price lists, location prices, price history, barcode → SKU → trigram search, scale barcodes  | 2     |
+| 10  | The catalog grows            | 5,000 seeded products, search is slow  | Categories, variants, price lists, location prices, price history, barcode → SKU → trigram search, scale BarCode  | 2     |
 | 11  | Stock moves between places   | A second location and a physical count | Adjustments, stock counts, transfers with in-transit stock, holds as reservations                                  | 3     |
 
 ### 7 · A second shop joins
@@ -277,14 +277,14 @@ One seeded tenant and location, no auth yet. The goal is a correct sale before a
 - How B-tree indexes work: [Use The Index, Luke](https://use-the-index-luke.com/), chapters 1–2; trigram search: [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html)
 - Data models (relational vs document, EAV vs JSONB): DDIA ch. 2; [PostgreSQL: JSON types](https://www.postgresql.org/docs/current/datatype-json.html)
 - Trees in SQL: [ltree](https://www.postgresql.org/docs/current/ltree.html)
-- Barcodes: [GS1: How to calculate a check digit](https://www.gs1.org/services/how-calculate-check-digit-manually)
+- BarCode: [GS1: How to calculate a check digit](https://www.gs1.org/services/how-calculate-check-digit-manually)
 
 **Checklist**
 
 - [ ] Seed 5,000 products and measure search before changing anything
 - [ ] `Category` tree (ADR: adjacency list, materialized path, `ltree`), `Brand`
 - [ ] `Product` + `ProductVariant` as the sellable SKU; attributes (ADR: EAV, JSONB, separate tables)
-- [ ] Several barcodes per variant with a type; units; weighted quantity `Decimal(12, 3)`
+- [ ] Several BarCode per variant with a type; units; weighted quantity `Decimal(12, 3)`
 - [ ] Scale barcode parsing and EAN-13 check digit; QR scans routed to barcode search
 - [ ] `PriceList` + items: retail, wholesale, location prices, price history; price changes audited
 - [ ] Search order: barcode → SKU → name (`pg_trgm`); barcode lookup under 10 ms

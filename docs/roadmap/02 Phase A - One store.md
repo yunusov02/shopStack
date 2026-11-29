@@ -9,7 +9,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 **Models**
 
 - `products`: `id`, `tenant_id`, `name text`, `price numeric(14,2) CHECK (price >= 0)`
-- `barcodes`: `id`, `tenant_id`, `product_id → products`, `code text`; `UNIQUE (tenant_id, code)`
+- `BarCode`: `id`, `tenant_id`, `product_id → products`, `code text`; `UNIQUE (tenant_id, code)`
 - `sales`: `id`, `tenant_id`, `location_id`, `status` (`draft`, `completed`), `total numeric(14,2)`, `completed_at`
 - `sale_lines`: `id`, `sale_id → sales`, `product_id`, `name_snapshot`, `unit_price`, `quantity numeric(12,3)`, `line_total`
 
@@ -25,7 +25,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 
 1. `create_app()` with a lifespan that creates the engine and disposes it on shutdown.
 2. `get_uow` dependency: one session per request; `commit()` explicit, rollback on exception.
-3. Models and migration; `scripts/seed.py` creates one tenant, one location and 20 products with barcodes.
+3. Models and migration; `scripts/seed.py` creates one tenant, one location and 20 products with BarCode.
 4. Repositories: `ProductRepository.get_by_barcode`, `SaleRepository.add/get`.
 5. `SaleService.add_line`: barcode → product (`404` if missing), snapshot name and price, recompute the total in `Decimal`.
 6. `SaleService.complete`: only `draft`, at least one line; set `completed_at`.
