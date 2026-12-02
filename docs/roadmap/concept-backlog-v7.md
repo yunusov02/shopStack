@@ -8,6 +8,13 @@ Multi-tenant SaaS: **POS + inventory + procurement + pricing and promotions + cu
 
 Goal: learn middle+ backend concepts in practice through one project, and understand **why** every technical decision was made.
 
+> **Status (Dec 2026): this file is the concept backlog, not the plan.** The plan is `00 Roadmap.md` and the phase specs. Where they disagree, the roadmap wins. Three things here are superseded:
+> - **Frontend:** every UI is React + TypeScript (see `01 Slice specs - Conventions.md`). Read "Jinja2 + HTMX", "Django templates + HTMX" and "Django admin" below as the React back-office, supplier portal and staff-admin apps.
+> - **Order:** stages are worked in slice order, with the fast path in `00 Roadmap.md`; the stage → slice table there is the mapping.
+> - **AI engineering:** stage 41 is now slice 55 plus Phase J (slices 56–63, `11 Phase J - AI engineering.md`).
+>
+> The **theory tracks** and the **concept index** in this file stay current, and the daily learning list schedules them.
+
 ---
 
 ## How to use
@@ -349,9 +356,9 @@ All events go through Kafka with a versioned envelope (stage 13): `event_id`, `t
 ### Product model
 - [ ] `[CORE]` `Category` tree (ADR: adjacency list, materialized path, `ltree`), `Brand`
 - [ ] `[CORE]` `Product` and `ProductVariant`: the variant is the sellable unit (SKU). ADR for attributes (color, size): EAV, JSONB or separate tables
-- [ ] `[CORE]` **Several BarCode per variant:** a separate `Barcode` table, unique within the tenant, with a type (EAN-13, UPC, QR, internal)
+- [ ] `[CORE]` **Several barcodes per variant:** a separate `Barcode` table, unique within the tenant, with a type (EAN-13, UPC, QR, internal)
 - [ ] `[CORE]` Units of measure; **weighted products:** quantity is `Decimal(12, 3)`
-- [ ] `[CORE]` Parsing scale BarCode (weight or price inside a prefixed EAN-13), check digit validation
+- [ ] `[CORE]` Parsing scale barcodes (weight or price inside a prefixed EAN-13), check digit validation
 - [ ] `[CORE]` Archiving (soft delete): a product that has been sold can never be hard-deleted
 - [ ] `[EXT]` **Bundle:** a set sold together; on sale, components are deducted from stock
 - [ ] `[EXT]` **Kit:** a pre-assembled product with its own stock; the "assemble" operation decreases components and increases the kit. Write the difference from a bundle in an ADR
@@ -1229,7 +1236,7 @@ Rules for part II:
 
 ### Documents
 - [ ] `[CORE]` Document templates per tenant and type (receipt, invoice, PO, contract, payslip, statement): Jinja2 templates with a versioned schema of variables; a rendered document is stored as a snapshot in Media and never re-rendered
-- [ ] `[CORE]` PDF rendering in a worker (library by ADR; fonts for Latin and Cyrillic), BarCode and QR codes on documents
+- [ ] `[CORE]` PDF rendering in a worker (library by ADR; fonts for Latin and Cyrillic), barcodes and QR codes on documents
 - [ ] `[CORE]` Numbering and verification: document number from stage 30; an optional signature or hash printed on the document for verification
 - [ ] `[EXT]` Delivery of documents by email and Telegram through Notification, with Media links
 

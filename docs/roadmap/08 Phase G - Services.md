@@ -215,8 +215,28 @@ Services live in `services/<name>/` with their own Dockerfile, database and migr
 6. HPA for the core; KEDA on RabbitMQ queue length and Kafka lag; one active beat and relay through a Lease.
 7. CD: build changed services, deploy to staging, manual approval, production.
 8. Restore drill on a fresh cluster.
+9. Single points of failure listed with what happens when each one dies; `[later]` a Postgres failover drill.
 
 **Done when:** zero failed requests during a rolling deploy under Locust; rollback in under 5 minutes; a restored cluster passes reconciliation; a NetworkPolicy blocks Analytics from the core database.
+
+### 35a · The platform runs in a real cloud account
+
+Works with the slice 12 Compose deploy on a VM; repeat step 3 for the cluster once slice 35 is done.
+
+**Files:** `infra/{main,network,database,storage,registry,iam,variables,outputs}.tf`, `infra/envs/staging.tfvars`, `.github/workflows/infra.yml`, `docs/notes/cloud.md`
+
+**Steps**
+
+1. ADR: which cloud and why. A budget alert before any resource.
+2. Remote state with locking; `plan` on every PR, `apply` only after approval.
+3. Network with private subnets; a VM (or the cluster) for the app; container registry.
+4. Managed Postgres reachable only from the private network; automated backups; one point-in-time restore followed by `reconcile_stock.py`.
+5. Object storage through the S3 API in place of MinIO; only settings change.
+6. One IAM role per workload with no wildcards; CI authenticates with OIDC, no stored keys.
+7. `destroy` and `apply` from scratch; record the time and the monthly cost.
+8. Mapping table: each self-hosted part and its managed equivalent on AWS, GCP and Azure.
+
+**Done when:** staging comes up from an empty account with one command and goes away with one command; no long-lived cloud key exists in GitHub; a point-in-time restore passes reconciliation.
 
 ### 36 · Audit records can't be tampered with
 

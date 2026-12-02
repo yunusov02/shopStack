@@ -112,14 +112,14 @@
 
 ### 10 · The catalog grows
 
-**Files:** `modules/catalog/{categories,variants,pricing,search,BarCode}.py`, `scripts/seed_catalog.py`, `migrations/versions/0010_catalog.py`
+**Files:** `modules/catalog/{categories,variants,pricing,search,barcodes}.py`, `scripts/seed_catalog.py`, `migrations/versions/0010_catalog.py`
 
 **Models**
 
 - `categories`: `id`, `tenant_id`, `parent_id`, `name`, `path ltree`; `brands`
 - `products`: add `category_id`, `brand_id`, `unit` (`pcs`, `kg`, `l`), `is_weighted`, `archived_at`
 - `product_variants`: `id`, `tenant_id`, `product_id`, `sku` (`UNIQUE (tenant_id, sku)`), `attributes jsonb`, `archived_at`
-- `BarCode`: now point to `variant_id`; add `kind` (`ean13`, `internal`, `scale`)
+- `barcodes`: now point to `variant_id`; add `kind` (`ean13`, `internal`, `scale`)
 - `price_lists`: `id`, `tenant_id`, `name`, `kind` (`retail`, `wholesale`)
 - `price_list_items`: `price_list_id`, `variant_id`, `location_id NULL`, `price`
 - `price_history`: `variant_id`, `price_list_id`, `old_price`, `new_price`, `changed_by`, `changed_at`
@@ -137,7 +137,7 @@
 2. Migration to variants with a backfill and verification query.
 3. Price for now: location price, else retail list.
 4. Search order barcode → SKU → name; GIN `pg_trgm` index on name.
-5. Scale BarCode: prefix `2x`, PLU plus weight or price; EAN-13 check digit validation.
+5. Scale barcodes: prefix `2x`, PLU plus weight or price; EAN-13 check digit validation.
 6. A sold product can only be archived.
 
 **Tests**

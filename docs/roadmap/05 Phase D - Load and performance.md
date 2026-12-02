@@ -27,6 +27,34 @@ Every slice here ends with a before/after table in the README.
 - `test_retry_on_deadlock_succeeds`
 - `test_payment_failure_rolls_back_to_savepoint_sale_stays_draft`
 
+### 15a · Seed data behaves like a real shop
+
+Build this before slice 16. The data it produces is what every later report, forecast and experiment measures.
+
+**Files:** `sim/{config,catalog,demand,cashiers,history,traffic}.py`, `sim/truth.json`, `sim/README.md`, `scripts/seed_large.py` (calls the simulator)
+
+**Steps**
+
+1. Plot daily sales from the current random seed. No weekday pattern and no best-seller: that is the trigger.
+2. One `numpy.random.Generator` created from a seed in the config; the same seed gives the same shop.
+3. Product popularity from a long-tail distribution; demand per product and day drawn as a count around `base × weekday × season × trend`.
+4. Hour-of-day profile for sale times; a few holidays.
+5. Tenants: one very large, several small.
+6. Cashiers: ordinary ones and one who refunds and voids far more than the rest.
+7. `history.py` writes months of sales with `COPY`; `traffic.py` sends the same behaviour through the API and is reused by the Locust file.
+8. `truth.json` records every planted fact (seasonality strength, best-sellers, the odd cashier).
+9. ADR: synthetic generator vs a public retail dataset mapped into the schema.
+
+Later slices extend it: stock-outs and lead times (20), promotion lift (21), returning customers and churn (22), an A/B effect (54b).
+
+**Tests**
+
+- `test_same_seed_gives_identical_history`
+- `test_weekday_profile_visible_in_generated_sales`
+- `test_top_10_percent_of_products_make_most_of_revenue`
+- `test_planted_cashier_has_highest_refund_rate`
+- `test_generated_history_passes_stock_reconciliation`
+
 ### 16 · Reports stay fast on 10M lines
 
 **Files:** `scripts/seed_large.py`, `modules/reports/*`, `tests/support/query_counter.py`, `migrations/versions/0016_partitions_summaries.py`
@@ -44,7 +72,7 @@ Every slice here ends with a before/after table in the README.
 
 **Steps**
 
-1. Seed 10M lines with `COPY`; one tenant holds 60% of them.
+1. Seed 10M lines with the slice 15a simulator through `COPY`; one tenant holds 60% of them.
 2. Write the reports naively; save `EXPLAIN (ANALYZE, BUFFERS)` and the top 10 of `pg_stat_statements`.
 3. Indexes: `(tenant_id, completed_at)`, partial on completed sales, covering with `INCLUDE`, BRIN on movement time, GIN on variant attributes.
 4. SQL lab: one report written with `GROUP BY`, with window functions and with `FILTER`.

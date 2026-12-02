@@ -2,6 +2,8 @@
 
 One seeded tenant and location, no auth. Until slice 10, `product_id` is the stock unit; variants replace it there.
 
+**Every table carries `tenant_id uuid not null`, child tables included** (`sale_lines`, `sale_payments`, `cash_movements`, `refund_lines`, `refund_payments`), even where a column list below leaves it out for brevity. Why: an RLS policy (slice 7) is written per table and can't look through a join, so a child table without the column is either unprotected or needs a backfill migration. The alternative, a policy with a subquery on the parent, is slower on every read. The cost is one extra column that the service copies from the parent.
+
 ### 1 · Cashier sells a product by barcode
 
 **Files:** `main.py`, `core/settings.py`, `core/db.py`, `core/uow.py`, `core/errors.py`, `modules/catalog/*`, `modules/sales/*`, `scripts/seed.py`, `docker-compose.yml`, `migrations/versions/0001_catalog_sales.py`
@@ -9,9 +11,9 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 **Models**
 
 - `products`: `id`, `tenant_id`, `name text`, `price numeric(14,2) CHECK (price >= 0)`
-- `BarCode`: `id`, `tenant_id`, `product_id → products`, `code text`; `UNIQUE (tenant_id, code)`
+- `barcodes` (class `BarCode`): `id`, `tenant_id`, `product_id → products`, `code text`; `UNIQUE (tenant_id, code)`
 - `sales`: `id`, `tenant_id`, `location_id`, `status` (`draft`, `completed`), `total numeric(14,2)`, `completed_at`
-- `sale_lines`: `id`, `sale_id → sales`, `product_id`, `name_snapshot`, `unit_price`, `quantity numeric(12,3)`, `line_total`
+- `sale_lines`: `id`, `tenant_id`, `sale_id → sales`, `product_id`, `name_snapshot`, `unit_price`, `quantity numeric(12,3)`, `line_total`
 
 **Endpoints**
 
@@ -25,7 +27,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 
 1. `create_app()` with a lifespan that creates the engine and disposes it on shutdown.
 2. `get_uow` dependency: one session per request; `commit()` explicit, rollback on exception.
-3. Models and migration; `scripts/seed.py` creates one tenant, one location and 20 products with BarCode.
+3. Models and migration; `scripts/seed.py` creates one tenant, one location and 20 products with barcodes.
 4. Repositories: `ProductRepository.get_by_barcode`, `SaleRepository.add/get`.
 5. `SaleService.add_line`: barcode → product (`404` if missing), snapshot name and price, recompute the total in `Decimal`.
 6. `SaleService.complete`: only `draft`, at least one line; set `completed_at`.
@@ -39,6 +41,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 - `test_add_line_to_completed_sale_returns_409`
 - `test_price_change_after_sale_keeps_snapshot`
 - unit: `test_line_total_decimal_rounding`
+- unit: `test_every_business_table_has_tenant_id` (walks `Base.metadata`; the allowlist of global tables starts empty)
 
 ### 2 · Stock goes down and never below zero
 
@@ -101,7 +104,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 
 - `products`: add `tax_rate numeric(5,2)`; tenant setting `prices_include_tax bool`
 - `sale_lines`: add `tax_rate`, `tax_amount`, `discount_amount`
-- `sale_payments`: `id`, `sale_id`, `method` (`cash`, `card`), `amount`, `tendered`, `change`, `terminal_ref`
+- `sale_payments`: `id`, `tenant_id`, `sale_id`, `method` (`cash`, `card`), `amount`, `tendered`, `change`, `terminal_ref`
 - `receipt_counters`: `tenant_id`, `location_id`, `last_number`; PK `(tenant_id, location_id)`
 - `sales`: add `receipt_number`, `public_token`, `held_until`, status `held`
 
@@ -136,7 +139,7 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 **Models**
 
 - `shifts`: `id`, `tenant_id`, `location_id`, `cashier_name` (a user ID from slice 8), `status` (`open`, `closed`), `opened_at`, `closed_at`, `opening_cash`, `counted_cash`, `expected_cash`, `z_report jsonb`; partial unique index on `location_id WHERE status = 'open'`
-- `cash_movements`: `id`, `shift_id`, `kind` (`in`, `out`), `amount`, `reason`
+- `cash_movements`: `id`, `tenant_id`, `shift_id`, `kind` (`in`, `out`), `amount`, `reason`
 - `sales`: add `shift_id`
 
 **Endpoints**
@@ -167,8 +170,8 @@ One seeded tenant and location, no auth. Until slice 10, `product_id` is the sto
 **Models**
 
 - `refunds`: `id`, `tenant_id`, `original_sale_id`, `shift_id`, `total`, `exchange_sale_id`
-- `refund_lines`: `refund_id`, `sale_line_id`, `quantity`, `amount`, `restock bool`
-- `refund_payments`: `refund_id`, `method`, `amount`
+- `refund_lines`: `tenant_id`, `refund_id`, `sale_line_id`, `quantity`, `amount`, `restock bool`
+- `refund_payments`: `tenant_id`, `refund_id`, `method`, `amount`
 - `sales`: add `voided_at`, `void_reason`; `stock_movements.kind` adds `refund`, `write_off`
 
 **Endpoints**

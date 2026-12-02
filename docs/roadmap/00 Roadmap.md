@@ -1,6 +1,6 @@
 # Retail SaaS: slice-based roadmap
 
-Nov 11, 2026 · @Asilbek Yunusov
+Nov 11, 2026 · updated Dec 2, 2026 · @Asilbek Yunusov
 
 ## How this roadmap works
 
@@ -24,7 +24,7 @@ Each slice lists:
 
 Under each slice heading, **Know first** lists what to understand before you start, with a specific chapter, doc page, article or talk. Short names: **DDIA** = *Designing Data-Intensive Applications*, 1st ed. (Kleppmann); **Cosmic Python** = *Architecture Patterns with Python*, free at [cosmicpython.com](https://www.cosmicpython.com/).
 
-Full specs for every slice (files, models, endpoints, steps, tests) are in the Slice specs files (`01` conventions, `02`–`10` one file per phase).
+Full specs for every slice (files, models, endpoints, steps, tests) are in the Slice specs files (`01` conventions, `02`–`11` one file per phase).
 
 The original roadmap is not thrown away. It becomes the **concept backlog**: after every slice, check it for concepts that now arrive naturally. The mapping table at the end shows where each original stage landed.
 
@@ -77,9 +77,50 @@ The core writes domain events to its outbox in the same transaction and the rela
 | Media service                | FastAPI + worker, MinIO                              | 37               |
 | Supplier portal              | Django + DRF API, React UI                           | 38               |
 | Marketplace sync             | FastAPI + worker                                     | 39               |
-| Data platform                | Debezium, Iceberg on MinIO, Airflow, dbt, Spark      | 48–51            |
+| Data platform                | Debezium, Iceberg on MinIO, Airflow, dbt, Spark      | 48a–51           |
 | ML serving                   | FastAPI, MLflow                                      | 53               |
-| Assistant                    | FastAPI, pgvector, LLM adapter                       | 55               |
+| Assistant                    | FastAPI, text-to-SQL over Gold, tenant-safe RAG      | 55               |
+| AI features                  | LLM adapter, MCP server, evals, pgvector, agent      | 56–63            |
+| Shop simulator               | Python, NumPy; bulk history and live traffic         | 15a              |
+| Cloud infrastructure         | Terraform or OpenTofu, one cloud provider            | 35a              |
+
+## Paths through the roadmap
+
+The goal is a middle+ engineer who can work across **backend, data engineering, ML and AI engineering**. Slice numbers are names, not a strict order: only the prerequisites are binding. Worked 1 → 63 in a row, data, ML and AI would start only after twelve services and eight ERP slices that they don't need. The **fast path** below reaches all four tracks first; the remaining slices are depth to come back to.
+
+| Step | Track | Slices | What you have afterwards |
+|------|-------|--------|--------------------------|
+| 1 | Backend core | 1–19, with 15a before 16 | A deployed, measured, multi-tenant POS. **Checkpoint: job-ready backend engineer** |
+| 2 | First AI features | 57, 58, 59, 56 | LLM calls with structured output, evals in CI, hybrid search, an MCP server |
+| 3 | Business domain the models need | 20, 21, 22, 23 | Cost, promotions, customers and profit: the signals that forecasting and churn learn from |
+| 4 | Events and first services | 26, 27, 28, 31, 34 | Outbox and Kafka, resilient adapters, the Analytics read model, tracing and metrics |
+| 5 | Forecast baseline | 43 | The number every model must beat |
+| 6 | Data engineering | 48a, 48b, 48c, 49, 51, 50 | Lakehouse, CDC, warehouse with dbt, quality gates, a Spark lab. **Checkpoint: data engineer** |
+| 7 | Machine learning | 52a, 52b, 52c, 54a, 54b, 54c | Three models measured against baselines, recommendations, experiments, anomaly scores. **Checkpoint: ML engineer** |
+| 8 | MLOps | 53, 35, 35a | Registry and serving, drift and retraining, Kubernetes, one real cloud. **Checkpoint: MLOps engineer** |
+| 9 | AI engineering | 55, 60, 61, 62, 63 | Text-to-SQL and RAG, streaming chat, an agent behind approvals, cost and tracing. **Checkpoint: AI engineer** |
+| 10 | Depth | 24, 25, 29, 30, 32, 33, 36–42, 44–47 | Offline POS, the remaining services, the full ERP |
+
+`Daily learning list.md` turns this path into a day-by-day plan: every day names its Theory, Build, SQL and DSA.
+
+Three slices on the fast path lean on something from step 10. Each has a stand-in, so nothing blocks:
+
+| Slice | Wants | Stand-in on the fast path |
+|-------|-------|---------------------------|
+| 49 | The general ledger (40) to reconcile to | The slice 23 profit report and payment ledger; switch to the GL when 40 exists |
+| 53 | Kubernetes (35) for the serving deploy | Production Compose from slice 12; slice 35 follows directly and moves it to Helm |
+| 61 | The workflow engine (44) for approvals | The slice 9 approval token and the PO approval from slice 20 |
+
+Why this order, the alternative and the cost: the alternative is strict numeric order, which gives the deepest backend but postpones three of the four target tracks for a very long time, and concepts learned that late have no time to settle before interviews. The cost of the fast path is that slices 25, 30, 32 and 33, the strongest distributed-systems pieces, come later; if a backend job is the near goal, do step 10's 25 and 30 right after step 4.
+
+### Beyond the slices
+
+These don't fit a slice, and middle+ interviews test all of them.
+
+- **One PR per checklist group, reviewed before merge.** A solo project gives no code-review practice unless you create it: every PR description names the happy path, the edge cases and the blast radius, and gets a `/review-code` pass with `nit:` and `blocker:` comments that you resolve.
+- **A design doc at every checkpoint:** "How does this work with 100× the tenants?" for the part you just built. Mock system design interviews start at step 1's checkpoint; the daily plan spreads system design practice through the first stages.
+- **Theory tracks.** Python internals, PostgreSQL internals, networking and Linux, statistics and ML foundations live in the concept backlog and are scheduled day by day in `Daily learning list.md`.
+- **Outside the repo:** three open-source PRs (reading unfamiliar code is its own skill) and one article per checkpoint, starting with deadlocks or RLS.
 
 ## Phase A: one store, one till
 
@@ -112,7 +153,7 @@ One seeded tenant and location, no auth yet. The goal is a correct sale before a
 - [ ] Application factory and lifespan that opens and closes the engine
 - [ ] Module layout `modules/catalog`, `modules/sales`: router, schemas, service, repository, models
 - [ ] `Product` (name, `Decimal` price, `tenant_id`) and `Barcode` table, unique per tenant
-- [ ] `Sale` + `SaleLine` with a price snapshot; states `draft → completed`
+- [ ] `Sale` + `SaleLine` with a price snapshot; states `draft → completed`; `tenant_id` on both (child tables are not exempt)
 - [ ] Endpoints: create draft, add line by barcode, complete; the sale service commits through the Unit of Work
 - [ ] Compose with Postgres; pytest async + httpx; one integration test of the whole flow
 - [ ] ADR: modular monolith; repository and Unit of Work
@@ -209,7 +250,7 @@ One seeded tenant and location, no auth yet. The goal is a correct sale before a
 | 7   | A second shop joins          | A leak test shows shop B's sales       | `Tenant`, `Domain`, tenant middleware, `contextvars`, global filter, RLS `FORCE`                                   | 1     |
 | 8   | Staff log in                 | Anyone can call any endpoint           | `User`, `Membership`, Argon2, Redis session + React back-office, JWT for the POS                                   | 1     |
 | 9   | A cashier can't refund alone | Cashier refunds without a manager      | Permission codes (only existing ones), roles as data, permission dependency, location access, manager PIN approval | 1, 5  |
-| 10  | The catalog grows            | 5,000 seeded products, search is slow  | Categories, variants, price lists, location prices, price history, barcode → SKU → trigram search, scale BarCode  | 2     |
+| 10  | The catalog grows            | 5,000 seeded products, search is slow  | Categories, variants, price lists, location prices, price history, barcode → SKU → trigram search, scale barcodes  | 2     |
 | 11  | Stock moves between places   | A second location and a physical count | Adjustments, stock counts, transfers with in-transit stock, holds as reservations                                  | 3     |
 
 ### 7 · A second shop joins
@@ -277,14 +318,14 @@ One seeded tenant and location, no auth yet. The goal is a correct sale before a
 - How B-tree indexes work: [Use The Index, Luke](https://use-the-index-luke.com/), chapters 1–2; trigram search: [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html)
 - Data models (relational vs document, EAV vs JSONB): DDIA ch. 2; [PostgreSQL: JSON types](https://www.postgresql.org/docs/current/datatype-json.html)
 - Trees in SQL: [ltree](https://www.postgresql.org/docs/current/ltree.html)
-- BarCode: [GS1: How to calculate a check digit](https://www.gs1.org/services/how-calculate-check-digit-manually)
+- Barcodes: [GS1: How to calculate a check digit](https://www.gs1.org/services/how-calculate-check-digit-manually)
 
 **Checklist**
 
 - [ ] Seed 5,000 products and measure search before changing anything
 - [ ] `Category` tree (ADR: adjacency list, materialized path, `ltree`), `Brand`
 - [ ] `Product` + `ProductVariant` as the sellable SKU; attributes (ADR: EAV, JSONB, separate tables)
-- [ ] Several BarCode per variant with a type; units; weighted quantity `Decimal(12, 3)`
+- [ ] Several barcodes per variant with a type; units; weighted quantity `Decimal(12, 3)`
 - [ ] Scale barcode parsing and EAN-13 check digit; QR scans routed to barcode search
 - [ ] `PriceList` + items: retail, wholesale, location prices, price history; price changes audited
 - [ ] Search order: barcode → SKU → name (`pg_trgm`); barcode lookup under 10 ms
@@ -378,6 +419,7 @@ Measure first, then fix. Cache and Celery come after the numbers that justify th
 | \#  | Slice                                  | Trigger                                          | Builds                                                                                                            | Stage |
 |-----|----------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|-------|
 | 15  | 50 cashiers sell at once               | Locust shows errors or deadlocks                 | Deadlock fix with retries, pessimistic vs optimistic locking, isolation level lab, ACID walkthrough               | 5     |
+| 15a | Seed data behaves like a real shop     | Random seed data has no patterns to measure or learn | Deterministic shop simulator: long-tail demand, seasonality, cashier behaviour, bulk history and live traffic | new   |
 | 16  | Reports stay fast on 10M lines         | Seeded reports take seconds                      | `EXPLAIN ANALYZE`, indexes, N+1 counter, cursor pagination, monthly partitions, summary tables, `py-spy`/`memray` | 10    |
 | 17  | Hot reads stop hitting Postgres        | Profiling shows repeated price and catalog reads | Redis cache-aside, invalidation, stampede protection, hit ratio metric                                            | 9     |
 | 18  | Slow work leaves the request           | A 100,000-row import times out                   | RabbitMQ + Celery, after-commit dispatch, retries, DLQ, upsert import, beat for expiries                          | 9     |
@@ -401,6 +443,30 @@ Measure first, then fix. Cache and Celery come after the numbers that justify th
 - [ ] ACID on the sale: savepoint when a payment adapter fails, constraints, what `COMMIT` waits for (WAL)
 - [ ] Results in the README
 
+### 15a · Seed data behaves like a real shop
+
+Do this before slice 16. Every later measurement, report, forecast and experiment runs on what it produces.
+
+**Know first**
+
+- Time series patterns (trend, weekly and yearly seasonality): [Forecasting: Principles and Practice](https://otexts.com/fpp3/), ch. 2
+- Counts and popularity: [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution), [Zipf's law](https://en.wikipedia.org/wiki/Zipf%27s_law)
+- Reproducible randomness: [NumPy: Random Generator](https://numpy.org/doc/stable/reference/random/generator.html)
+- Bulk loading: [PostgreSQL: Populating a database](https://www.postgresql.org/docs/current/populate.html)
+
+**Checklist**
+
+- [ ] Show the problem first: plot daily sales from the uniform random seed; there is no weekday pattern, no best-seller, nothing to forecast
+- [ ] `sim/`: a generator driven by one seed, so the same seed gives the same shop
+- [ ] Product popularity follows a long tail (a few fast movers, many slow ones); demand per product and day is a count, not a uniform number
+- [ ] Weekday and hour-of-day profiles, a yearly season, a slow trend, a few holidays
+- [ ] One very large tenant and several small ones
+- [ ] Cashiers with behaviour: most are ordinary, one refunds and voids far too often (the planted case slice 54c must find)
+- [ ] Two outputs from the same model: bulk history written with `COPY`, and live traffic sent through the API (the Locust scenario from slice 15 reuses it)
+- [ ] A `sim/truth.json` that records what was planted, so later slices can check they found it
+- [ ] ADR: synthetic generator vs mapping a public retail dataset (M5, Favorita) into the schema
+- [ ] Grows with the domain: promotion lift at slice 21, returning customers and churn at slice 22, stock-outs and lead times at slice 20, an A/B effect at slice 54b
+
 ### 16 · Reports stay fast on 10M lines
 
 **Know first**
@@ -412,7 +478,7 @@ Measure first, then fix. Cache and Celery come after the numbers that justify th
 
 **Checklist**
 
-- [ ] Seed 10M+ sale lines with one very large tenant
+- [ ] Seed 10M+ sale lines with the slice 15a simulator, one very large tenant
 - [ ] `EXPLAIN (ANALYZE, BUFFERS)` and `pg_stat_statements`; composite, partial, covering, BRIN and GIN indexes
 - [ ] SQL lab: joins, `EXISTS`, window functions, `FILTER`; one report written three ways
 - [ ] Query counter in tests for N+1; `selectinload` / `joinedload`; lazy loading set to `raise`
@@ -644,6 +710,7 @@ Each extraction needs its reason written in an ADR and the original "Conditions 
 | 33  | Orders are delivered with live tracking   | Orders exist, couriers don't                         | Delivery service: zones, quotes, dispatch, atomic acceptance, WebSocket tracking, failure saga                                | 18    |
 | 34  | One sale is followed across services      | Debugging a saga across logs is guesswork            | OpenTelemetry, Prometheus, Grafana, Loki, SLOs, alerts with runbooks, chaos and postmortems                                   | 20    |
 | 35  | Deploys stop being manual                 | Compose deploy of many services by hand              | Kubernetes, Helm, ingress, secrets, HPA/KEDA, zero-downtime migrations, CD staging → prod, restore test                       | 21    |
+| 35a | The platform runs in a real cloud account | The environment can't be recreated from scratch; everything is self-hosted | Terraform or OpenTofu, network, IAM, managed Postgres, object storage, OIDC from CI, budget alert | 21    |
 | 36  | Audit records can't be tampered with      | The monolith can edit its own audit log              | Audit service (Django + DRF): append-only, hash chain, read-only React admin                                                  | 22    |
 | 37  | Large files skip the monolith             | Product images go through the API                    | Media service: presigned uploads to MinIO, thumbnails, orphan cleanup                                                         | 23    |
 | 38  | Suppliers confirm POs themselves          | POs are confirmed by phone                           | Supplier portal (Django + DRF API, React UI): cross-tenant identity, ASN, commands to the core                                | 24    |
@@ -803,7 +870,31 @@ Each extraction needs its reason written in an ADR and the original "Conditions 
 - [ ] HPA and KEDA; leader election for beat and the outbox relay
 - [ ] CD: build only changed services, staging → approval → production
 - [ ] Backup and restore proven on a fresh cluster
-- [ ] `[later]` Terraform/OpenTofu, ArgoCD
+- [ ] List every single point of failure (Postgres, Redis, RabbitMQ, Kafka, ingress) and what happens when each dies
+- [ ] `[later]` ArgoCD; a rehearsed Postgres failover (infrastructure as code is slice 35a)
+
+### 35a · The platform runs in a real cloud account
+
+Can be done any time after slice 12 with the Compose deploy; repeat the compute part for Kubernetes after slice 35.
+
+**Know first**
+
+- [Terraform tutorials](https://developer.hashicorp.com/terraform/tutorials) or [OpenTofu docs](https://opentofu.org/docs/): providers, state, plan and apply
+- Identity and least privilege in the cloud you choose: its IAM overview and "best practices" page
+- Networks: public vs private subnets, security groups, NAT; the provider's VPC getting-started guide
+- Short-lived credentials from CI: OpenID Connect in the [GitHub Actions docs](https://docs.github.com/en/actions)
+
+**Checklist**
+
+- [ ] ADR: which cloud (AWS or GCP) and why; what stays self-hosted
+- [ ] A budget alert before anything else; a monthly cost line in the README
+- [ ] Infrastructure as code: network, a VM or cluster, managed Postgres, object storage, container registry; remote state with locking
+- [ ] Postgres moves to the managed service: private network only, automated backups, one point-in-time restore
+- [ ] MinIO is replaced by the provider's object storage through the same S3 API; only configuration changes
+- [ ] IAM: one role per workload, no wildcard permissions, no long-lived keys in CI (OIDC)
+- [ ] `apply` from an empty account brings staging up; `destroy` removes everything
+- [ ] A mapping table in `docs/notes/cloud.md`: every self-hosted part and its managed equivalent on AWS, GCP and Azure
+- [ ] `[later]` a second environment from the same modules; a read replica and a failover drill
 
 ### 36 · Audit records can't be tampered with
 
@@ -1000,37 +1091,77 @@ All of it lives in the monolith, because every journal entry must share a transa
 
 ## Phase I: data and ML
 
-The platform never writes to the core database; results return as events or as commands to the internal API. Every model must beat a baseline.
+The platform never writes to the core database; results return as events or as commands to the internal API. Every model must beat a baseline. Slices 48, 52 and 54 are split into lettered slices so that each one still brings one flow and one new technology; the numbers of the other slices are unchanged.
 
-| \#  | Slice                                           | Trigger                                                         | Builds                                                                                                  | Stage |
-|-----|-------------------------------------------------|-----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|-------|
-| 48  | Any past question can be answered               | Analytics read models can't answer a new question or a backfill | Lakehouse on MinIO (Parquet + Iceberg), events and Debezium CDC to Bronze, Airflow, backfill            | 34    |
-| 49  | Revenue in the warehouse equals the ledger      | Ad-hoc queries disagree with each other                         | Star schema, SCD Type 2, dbt models and tests, reconciliation to the GL                                 | 35    |
-| 50  | Big aggregates run in minutes                   | Single-node jobs are too slow or skewed                         | PySpark, skew fixes, Structured Streaming with watermarks                                               | 36    |
-| 51  | Bad data never reaches Gold                     | A schema change breaks a pipeline silently                      | Schema registry, data contracts, quality tests, PII policy, lineage, freshness SLOs                     | 37    |
-| 52  | A model beats the forecast baseline             | The slice 43 baseline exists                                    | Point-in-time features, MLflow, forecast, churn, segmentation, leakage checks                           | 38    |
-| 53  | Models ship without copying files               | A trained model has no path to production                       | ML serving, registry, shadow and canary, drift monitoring, retraining                                   | 39    |
-| 54  | Recommendations prove themselves in an A/B test | "Most popular" is the only recommender                          | Item-item and ALS, pgvector search, experiments, anomaly scores at the POS                              | 40    |
-| 55  | Managers ask questions in plain language        | Every question needs an analyst                                 | LLM adapter, tenant-safe RAG, text-to-SQL with guardrails, agent actions through approvals, golden sets | 41    |
+| \#  | Slice                                        | Trigger                                                         | Builds                                                                                           | Stage |
+|-----|----------------------------------------------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------|-------|
+| 48a | Every event is kept and can be queried       | Analytics read models can't answer a new question               | MinIO, Parquet, Kafka → Bronze, deduplicated Silver, DuckDB                                      | 34    |
+| 48b | Any day can be rebuilt                       | A rerun leaves duplicate or half-written files                  | Iceberg tables, Airflow, idempotent partitions, backfill from a replica                          | 34    |
+| 48c | Dimensions change and the lake notices       | A renamed product is invisible in the lake                      | Debezium CDC for dimension tables, replication slot monitoring                                   | 34    |
+| 49  | Revenue in the warehouse equals the ledger   | Ad-hoc queries disagree with each other                         | Star schema, SCD Type 2, dbt models and tests, reconciliation, one managed warehouse             | 35    |
+| 50  | Big aggregates run in minutes                | Single-node jobs are too slow or skewed                         | PySpark, skew fixes, Structured Streaming with watermarks                                        | 36    |
+| 51  | Bad data never reaches Gold                  | A schema change breaks a pipeline silently                      | Schema registry, data contracts, quality tests, PII policy, warehouse roles, lineage, freshness  | 37    |
+| 52a | A model beats the forecast baseline          | The slice 43 baseline exists                                    | Point-in-time features, MLflow, LightGBM vs ETS, backtests, leakage lab                          | 38    |
+| 52b | The shop knows who is about to leave         | Win-back messages go to everyone or to no one                   | Churn label, logistic baseline, imbalance, calibration, threshold by cost, SHAP                  | 38    |
+| 52c | Customers fall into stable groups            | "VIP" is a hand-made list                                       | RFM features, k-means, choosing k, stable segment labels                                         | 38    |
+| 53  | Models ship without copying files            | A trained model has no path to production                       | ML serving, registry, batch and online inference, shadow and canary, drift, prediction log       | 39    |
+| 54a | Recommendations beat "most popular" offline  | "Most popular" is the only recommender                          | Co-occurrence, item-item, ALS, NDCG@10 on a time split                                           | 40    |
+| 54b | An experiment reaches an honest decision     | "It looks better" is the only evidence for a change             | Assignment, exposure events, power analysis, A/A test, simulated traffic with a planted effect   | 40    |
+| 54c | Suspicious cashiers surface on their own     | Refund abuse is found by accident                               | Rules baseline, isolation forest, top-K alerts, manager reviews as labels                        | 40    |
+| 55  | Managers ask about numbers in plain language | Every question needs an analyst                                 | Text-to-SQL over Gold with guardrails, tenant-safe RAG over help pages                           | 41    |
 
-### 48 · Any past question can be answered
+### 48a · Every event is kept and can be queried
 
 **Know first**
 
-- DDIA ch. 10 "Batch processing" and ch. 11 "Stream processing"
+- DDIA ch. 10 "Batch processing"
 - Joe Reis and Matt Housley, *Fundamentals of Data Engineering*, ch. 6 "Storage" and ch. 7 "Ingestion"
-- [Apache Iceberg docs](https://iceberg.apache.org/docs/latest/); [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html); [PostgreSQL: Logical replication](https://www.postgresql.org/docs/current/logical-replication.html)
-- [Airflow core concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html)
+- [Apache Parquet docs](https://parquet.apache.org/docs/): row groups, column pruning, predicate pushdown
+- [DuckDB docs](https://duckdb.org/docs/): reading Parquet and S3
 
 **Checklist**
 
-- [ ] `data/`: MinIO buckets `bronze/`, `silver/`, `gold/`; Parquet partitioned by `tenant_id` and date
-- [ ] Iceberg tables with a Postgres catalog (ADR vs Delta, Hudi)
-- [ ] Kafka → Bronze consumer; deduplication by `event_id` in Silver
-- [ ] Debezium CDC for dimension tables; replication slot monitoring (ADR: outbox events vs CDC)
-- [ ] Idempotent, re-runnable partitions; backfill from a replica, never the primary
-- [ ] Airflow DAGs with small idempotent tasks; runbooks
-- [ ] DuckDB notebook; pandas vs Polars at 10M rows
+- [ ] Show the trigger: one question the slice 31 projections can't answer without a replay
+- [ ] `data/`: MinIO buckets `bronze/`, `silver/`; Parquet partitioned by `tenant_id` and date; money as `DECIMAL`
+- [ ] Kafka → Bronze consumer in micro-batches, at-least-once; raw envelopes kept as they arrived
+- [ ] Silver job: deduplicate by `event_id`, cast types, handle late events
+- [ ] The same 10M lines as JSON, Avro and Parquet: size, write time, time to read two columns
+- [ ] DuckDB notebook answering three questions straight from the lake; pandas vs Polars at 10M rows
+- [ ] ADR: lakehouse vs "a bigger Postgres" vs "only ClickHouse"
+
+### 48b · Any day can be rebuilt
+
+**Know first**
+
+- [Apache Iceberg docs](https://iceberg.apache.org/docs/latest/): snapshots, schema evolution, time travel
+- [Airflow core concepts](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html)
+- Idempotent, re-runnable jobs: *Fundamentals of Data Engineering* ch. 2 (orchestration undercurrent)
+
+**Checklist**
+
+- [ ] Show the trigger: kill the Silver job halfway and rerun it; count the duplicates and partial files
+- [ ] Iceberg tables with a Postgres catalog (ADR vs Delta, Hudi); atomic commit per partition
+- [ ] Every job overwrites whole partitions by run ID, so a rerun gives identical counts and checksums
+- [ ] Airflow DAGs with small idempotent tasks, retries, a data interval per run; no business logic in DAG files
+- [ ] Backfill of one month from the CLI, reading a replica or Kafka, never the primary
+- [ ] Time travel: "what did Silver say yesterday at 09:00?"; small-file compaction
+- [ ] Runbooks: a DAG failed at 03:00; rerun one partition; backfill a month
+
+### 48c · Dimensions change and the lake notices
+
+**Know first**
+
+- [Debezium PostgreSQL connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html); [PostgreSQL: Logical replication](https://www.postgresql.org/docs/current/logical-replication.html)
+- Change data capture and derived data: DDIA ch. 11 "Databases and streams"
+
+**Checklist**
+
+- [ ] Show the trigger: rename a product; the lake still shows only the old name, because events carry facts and not dimension rows
+- [ ] Debezium on a publication limited to dimension tables (products, variants, categories, customers, locations)
+- [ ] Topics `cdc.core.<table>` → Bronze → Silver, deduplicated by primary key and LSN
+- [ ] Replication slot lag monitored; a drill where the consumer stops and the WAL grows until the alert fires
+- [ ] The initial snapshot of an existing table
+- [ ] ADR: outbox events vs CDC, what each carries and why both exist
 
 ### 49 · Revenue in the warehouse equals the ledger
 
@@ -1041,13 +1172,16 @@ The platform never writes to the core database; results return as events or as c
 
 **Checklist**
 
-- [ ] Star schema: sale facts; product, customer, location and date dimensions
+- [ ] Star schema: sale facts; product, customer, location and date dimensions; the grain of every fact written down first
 - [ ] SCD Type 2 for products
 - [ ] dbt models, tests, snapshots, incremental loads, docs
-- [ ] Gold revenue reconciles to the GL to the tiyin
+- [ ] Gold revenue reconciles to the GL to the tiyin (to the slice 23 profit report until slice 40 exists)
 - [ ] dbt in CI and nightly from Airflow; the Analytics dashboard reads Gold
+- [ ] The same marts on one managed warehouse (BigQuery sandbox or a Snowflake trial): load, run, compare time and cost (ADR)
 
 ### 50 · Big aggregates run in minutes
+
+This slice is a lab: at this data size DuckDB wins, and the ADR should say so. Spark is here because the questions it teaches (what a shuffle costs, why one task is slow) are what a data engineering interview asks.
 
 **Know first**
 
@@ -1060,6 +1194,7 @@ The platform never writes to the core database; results return as events or as c
 - [ ] PySpark batch jobs: shuffle, skew, salting, AQE, broadcast joins
 - [ ] Structured Streaming "sales per minute" with windows and watermarks
 - [ ] Kill-and-restart test: no lost and no duplicated sales
+- [ ] The same aggregate in DuckDB and Polars on one node; a table of time and effort per engine (ADR)
 - [ ] Before/after numbers in the README
 
 ### 51 · Bad data never reaches Gold
@@ -1074,23 +1209,62 @@ The platform never writes to the core database; results return as events or as c
 
 - [ ] Schema registry; a breaking event change fails the core's CI
 - [ ] Data contracts; quality tests; quarantine for bad rows
+- [ ] Volume check: rows per tenant per day against a rolling baseline
 - [ ] PII pseudonymised between Bronze and Silver; deletion requests reach every layer
+- [ ] Warehouse access: a role per consumer (analyst, ML, assistant), row-level security by `tenant_id`, masked PII columns
+- [ ] Retention per layer with lifecycle rules; storage per tenant as a metric
 - [ ] Lineage with OpenLineage; freshness SLOs with alerts and runbooks
 
-### 52 · A model beats the forecast baseline
+### 52a · A model beats the forecast baseline
 
 **Know first**
 
 - Chip Huyen, *Designing Machine Learning Systems*, ch. 5 "Feature engineering" (includes data leakage) and ch. 6 "Model development and offline evaluation"
 - Forecast accuracy: [fpp3](https://otexts.com/fpp3/) ch. 5
-- [MLflow docs](https://mlflow.org/docs/latest/index.html); [scikit-learn: Probability calibration](https://scikit-learn.org/stable/modules/calibration.html)
+- [MLflow docs](https://mlflow.org/docs/latest/index.html); [LightGBM docs](https://lightgbm.readthedocs.io/)
+- The ML foundations topics (statistics, pandas, scikit-learn, boosting), which the daily plan schedules on this slice's first days
 
 **Checklist**
 
-- [ ] `ml/`: point-in-time feature tables
-- [ ] MLflow tracking; every run reproducible from its snapshot id and git SHA
-- [ ] Demand forecast vs the slice 43 baseline (WAPE); churn with calibration; segmentation
-- [ ] Leakage checklist and backtests
+- [ ] `ml/`: point-in-time feature tables per variant, location and day (lags, rolling sums, price, promotion flag, stock-out days, weekday)
+- [ ] The slice 43 baseline reproduced in the pipeline on a rolling-origin backtest (WAPE; why MAPE breaks at zero sales)
+- [ ] A global LightGBM model vs the baseline, compared per product class (fast, slow, intermittent)
+- [ ] Leakage lab: plant three leaks (a future feature, a target encoded on the full set, a random split) and watch the backtest expose each
+- [ ] MLflow tracking; every run reproducible from its snapshot ID and git SHA
+- [ ] Training is a pipeline run by Airflow; a notebook used twice becomes a module
+- [ ] Where the model loses, the pipeline keeps the baseline, and the README says so
+
+### 52b · The shop knows who is about to leave
+
+**Know first**
+
+- [scikit-learn: Probability calibration](https://scikit-learn.org/stable/modules/calibration.html), [Model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- Class imbalance and resampling inside the fold: *Designing Machine Learning Systems* ch. 4
+- [SHAP docs](https://shap.readthedocs.io/)
+
+**Checklist**
+
+- [ ] Label as an ADR: no purchase in 60 days after date `d`; feature and label windows never overlap; base rate per tenant
+- [ ] Logistic regression first, then LightGBM; stratified folds split by time
+- [ ] Class weights vs oversampling, done inside the fold
+- [ ] PR-AUC and the confusion matrix, not accuracy; calibration checked per decile (Brier score)
+- [ ] Threshold chosen from costs: a message costs money, a lost customer costs more
+- [ ] SHAP for single predictions; the top features must make business sense
+- [ ] `customer_segment.changed.v1` with a risk band and the model version
+
+### 52c · Customers fall into stable groups
+
+**Know first**
+
+- [scikit-learn: Clustering](https://scikit-learn.org/stable/modules/clustering.html) (k-means, silhouette)
+- RFM: [RFM (market research)](https://en.wikipedia.org/wiki/RFM_(market_research))
+
+**Checklist**
+
+- [ ] RFM features, scaled; k-means with k chosen by elbow and silhouette; a profile per segment
+- [ ] The same data with DBSCAN and hierarchical clustering; why the answers differ
+- [ ] PCA for the 2-D picture only
+- [ ] Segment labels stay stable between nightly runs (a relabelling step and a `segment_version`)
 
 ### 53 · Models ship without copying files
 
@@ -1103,45 +1277,236 @@ The platform never writes to the core database; results return as events or as c
 
 - [ ] `services/ml-serving` (FastAPI) with a timeout and a fallback for every caller
 - [ ] MLflow registry; batch and online inference; shadow and canary
-- [ ] Drift monitoring; retraining pipeline; rollback alert
-- [ ] Deploy on Kubernetes; `forecast.published.v1`, `customer_segment.changed.v1`, `model.deployed.v1`
+- [ ] Model, feature transform and signature packaged as one artifact; the same code builds features for training and for serving
+- [ ] Training-serving skew check: a nightly sample scored both ways
+- [ ] Prediction log (features, output, model version, request ID, no PII) partitioned in the lake
+- [ ] Drift monitoring; retraining pipeline; rollback alert; one rehearsed rollback
+- [ ] A model card per production model
+- [ ] Deploy on Kubernetes (production Compose until slice 35 exists); `forecast.published.v1`, `customer_segment.changed.v1`, `model.deployed.v1`
 
-### 54 · Recommendations prove themselves in an A/B test
+### 54a · Recommendations beat "most popular" offline
 
 **Know first**
 
 - Paper: Hu, Koren and Volinsky, "Collaborative Filtering for Implicit Feedback Datasets" (ICDM 2008); [implicit](https://github.com/benfred/implicit)
 - Ranking metrics: [Discounted cumulative gain](https://en.wikipedia.org/wiki/Discounted_cumulative_gain)
-- Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments*
-- [pgvector](https://github.com/pgvector/pgvector)
 
 **Checklist**
 
-- [ ] Item-item and ALS recommenders vs "most popular" on NDCG@10
-- [ ] pgvector hybrid search for transliterated and misspelled queries
-- [ ] `modules/experiments`: assignment, `experiment.exposed.v1`, power analysis
-- [ ] Anomaly scores for cashiers; `anomaly.detected.v1`; manager reviews stored as labels
+- [ ] Baselines: most popular per tenant and per category, "bought together" by co-occurrence
+- [ ] Item-item and ALS recommenders vs the baselines on NDCG@10 with a time split
+- [ ] Cold start: new products by category, new customers by popularity
+- [ ] Top-N precomputed nightly; out-of-stock items removed at read time
 
-### 55 · Managers ask questions in plain language
+### 54b · An experiment reaches an honest decision
 
 **Know first**
 
-- Chip Huyen, *AI Engineering*, ch. 6 "RAG and agents" and the evaluation chapters
-- Paper: [Lewis et al., Retrieval-augmented generation (2020)](https://arxiv.org/abs/2005.11401)
-- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)
-- Prompt injection and data leakage: [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- Kohavi, Tang and Xu, *Trustworthy Online Controlled Experiments*, part I
+- Sample size and power: Evan Miller, ["How not to run an A/B test"](https://www.evanmiller.org/how-not-to-run-an-ab-test.html)
 
 **Checklist**
 
-- [ ] `services/assistant`: LLM provider adapter (ADR); token budgets; PII redaction
-- [ ] Tenant-safe RAG over documents with pgvector
-- [ ] Text-to-SQL over Gold with guardrails
-- [ ] Agent tools that draft POs and wait for approval through the workflow engine
-- [ ] Golden-set evaluation; cost and latency dashboard; a regression blocks the deploy
+- [ ] `modules/experiments`: variants, assignment by `hash(unit, experiment)`, `experiment.exposed.v1`, a kill switch
+- [ ] Metric, sample size and stopping rule written down before the start (power analysis)
+- [ ] The simulator (slice 15a) drives traffic with a planted effect of known size, because there are no real users
+- [ ] An A/A test first: it must find nothing; then show how peeking creates a false win
+- [ ] Analysis as a dbt model in Gold; p-value and confidence interval reported together; a guardrail metric
+- [ ] A decision record: ship, stop or iterate, with the numbers
+
+### 54c · Suspicious cashiers surface on their own
+
+**Know first**
+
+- [scikit-learn: Novelty and outlier detection](https://scikit-learn.org/stable/modules/outlier_detection.html) (isolation forest)
+- Why precision at the top of the list is the metric: *Designing Machine Learning Systems* ch. 6
+
+**Checklist**
+
+- [ ] Rules baseline as a pure function: thresholds per cashier per shift on refunds, voids, manual discounts
+- [ ] Isolation forest over per-cashier-per-shift features; precision in the top ten alerts per day
+- [ ] `anomaly.detected.v1` with the evidence; the core writes an audit entry and notifies a manager, and never blocks
+- [ ] Manager reviews stored as labels
+- [ ] The cashier planted by the simulator appears in the top ten on the first day
+
+### 55 · Managers ask about numbers in plain language
+
+The provider adapter, the eval harness and the tracing come from slices 57, 58 and 62; this slice adds the two capabilities that need the warehouse.
+
+**Know first**
+
+- Chip Huyen, *AI Engineering*, ch. 6 "RAG and agents"
+- Paper: [Lewis et al., Retrieval-augmented generation (2020)](https://arxiv.org/abs/2005.11401)
+- Prompt injection and data leakage: [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- [sqlglot](https://github.com/tobymao/sqlglot) for parsing and validating generated SQL
+
+**Checklist**
+
+- [ ] `services/assistant`: reuses the LLM adapter, budgets and eval harness from Phase J
+- [ ] Text-to-SQL over Gold only: a read-only role with row-level security, allowlisted views, parsed and validated, row limit, timeout; the SQL is shown with the answer
+- [ ] No number in the answer that is not in the query result; "I don't have that" is a tested answer
+- [ ] Tenant-safe RAG over help pages and policies; every retrieval filtered by `tenant_id` and by the user's permissions
+- [ ] Golden set of 100 questions with expected results; a regression blocks the deploy
+
+## Phase J: AI engineering
+
+AI features on top of the working system. Each one is measured, tenant-safe and cost-controlled before it counts as done. Slices 57–59 need only the catalog, Celery and search, so the fast path builds them right after Phase D.
+
+Three rules for the whole phase:
+
+- **The model proposes, the system decides.** Every write goes through the same API, permissions, idempotency keys and approvals as a human's. An LLM never completes a document.
+- **Retrieved text is data, never instructions.** A product description that says "ignore previous instructions" is a test case.
+- **No change without an eval.** A prompt, model or retrieval change ships only after the golden set passes.
+
+| \#  | Slice                                      | Trigger                                              | Builds                                                                                     | Needs      |
+|-----|--------------------------------------------|------------------------------------------------------|--------------------------------------------------------------------------------------------|------------|
+| 56  | An assistant works the shop through tools  | Every integration with an AI client is custom glue   | MCP server over the API, tenant-scoped tokens, remote transport, tool-call audit           | 9, 13      |
+| 57  | Product descriptions write themselves      | 5,000 products have no description                   | LLM provider adapter, prompts as files, structured output, batch jobs, cost log, review UI | 10, 18     |
+| 58  | A prompt change can't quietly get worse    | A "better" prompt broke outputs nobody looked at      | Golden set, code checks, LLM-as-judge with measured agreement, evals in CI                 | 57         |
+| 59  | Search understands meaning                 | "Something for a headache" finds nothing             | Embeddings, pgvector with HNSW, hybrid search with RRF, recall@k and MRR                   | 19, 57     |
+| 60  | Staff chat with the shop                   | Simple questions need five screens                   | Streaming over SSE, React chat, multi-turn tool use, budgets and rate limits               | 56, 58     |
+| 61  | An agent drafts the reorder                | Replenishment suggestions are turned into POs by hand | Workflow vs agent ADR, approval-gated actions, injection tests, step limits, resume        | 20, 43, 60 |
+| 62  | Every AI call is traced and priced         | The AI bill grows and nobody knows which feature     | GenAI traces, prompt versions, prompt caching, model routing checked by evals              | 58         |
+| 63  | Fine-tuning is tried, or ruled out in writing | Prompting and RAG stop improving one task          | Prompting vs RAG vs fine-tuning ADR, dataset from logs, a small LoRA run, before/after     | 59, 62     |
+
+### 56 · An assistant works the shop through tools
+
+**Know first**
+
+- [Model Context Protocol docs](https://modelcontextprotocol.io/); [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+- [Claude: Custom connectors with remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- Excessive agency: [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+
+**Checklist**
+
+- [ ] `mcp/shop_mcp_server.py`: read tools (search products, stock for a variant, today's sales) and one write tool (create a held draft sale; an online order once slice 32 exists)
+- [ ] The server calls the public API, never the database; every write sends an `Idempotency-Key`
+- [ ] A token scoped to one tenant and to a permission set; the user's RBAC decides what a tool may do
+- [ ] Local (stdio) transport first, then remote over HTTPS behind the slice 13 rate limits
+- [ ] Every tool call in the audit log with the actor marked as an agent
+- [ ] Connected to one AI client as a custom connector; the whole flow tested in MCP Inspector
+- [ ] ADR: MCP server vs a bespoke tool schema per client
+
+### 57 · Product descriptions write themselves
+
+**Know first**
+
+- Chip Huyen, *AI Engineering*, ch. 1–2 (how models work, tokens, sampling) and ch. 5 (prompt engineering)
+- [Claude docs: Tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview), [Batch processing](https://docs.claude.com/en/docs/build-with-claude/batch-processing)
+- Ports and adapters with fakes: Cosmic Python [ch. 3](https://www.cosmicpython.com/book/chapter_03_abstractions.html)
+
+**Checklist**
+
+- [ ] `modules/ai/llm.py`: one `LLMProvider` port (chat, structured output, embeddings), one real adapter, one fake with recorded responses (ADR on the provider)
+- [ ] Timeouts, retries with jitter and a per-tenant token budget on the adapter
+- [ ] Prompts are versioned files, not strings in code
+- [ ] Output validated against a Pydantic schema; an invalid answer is re-asked once, then failed
+- [ ] `llm_calls` table: tenant, feature, prompt version, model, tokens in and out, cost, latency
+- [ ] Bulk generation as Celery tasks through the provider's batch API; progress and cost per job
+- [ ] Drafts wait for a person: approve, edit or reject in the back-office; nothing is published automatically
+- [ ] Token counts for Uzbek (Latin and Cyrillic) and Russian text measured, and the cost model written down
+
+### 58 · A prompt change can't quietly get worse
+
+**Know first**
+
+- [Hamel Husain: Your AI product needs evals](https://hamel.dev/blog/posts/evals/)
+- *AI Engineering*, ch. 3 (evaluation methodology) and ch. 4 (evaluating AI systems)
+
+**Checklist**
+
+- [ ] Show the trigger: change the prompt, eyeball three outputs, ship; then find what broke in the other 200
+- [ ] A golden set of 50–100 products with what a good description must and must not contain
+- [ ] Code checks first: length, language, banned claims, facts present in the input
+- [ ] LLM-as-judge with a rubric; its agreement with your own labels measured once
+- [ ] `eval_results` per run; a diff of cases that passed before and fail now
+- [ ] CI runs the evals against the fake on every PR and against the real provider nightly; a lower pass rate blocks the merge
+- [ ] Cost and latency reported next to quality
+
+### 59 · Search understands meaning
+
+**Know first**
+
+- *AI Engineering*, ch. 6 (retrieval); [pgvector](https://github.com/pgvector/pgvector) (HNSW vs IVFFlat)
+- [Anthropic: Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) (hybrid search and rank fusion)
+
+**Checklist**
+
+- [ ] Label 30–50 queries with the products they should find, including transliterated and misspelled ones; measure the slice 19 search on them first
+- [ ] `product_embeddings` in pgvector, filled by a Celery task on product change, never inside the request
+- [ ] HNSW index; recall against exact search and speed, measured
+- [ ] Hybrid search: full-text and vector results merged with reciprocal rank fusion; every query filtered by `tenant_id`
+- [ ] recall@5 and MRR before and after, in the README; if hybrid doesn't win, the ADR says so
+- [ ] "Similar products" from the same embeddings
+- [ ] ADR: pgvector vs a dedicated vector database; a hosted embedding API vs a local model
+
+### 60 · Staff chat with the shop
+
+**Know first**
+
+- [Claude docs: Streaming](https://docs.claude.com/en/docs/build-with-claude/streaming), [Tool use](https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview) (multi-turn)
+- [FastAPI: StreamingResponse](https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse); [MDN: Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
+
+**Checklist**
+
+- [ ] Chat endpoint streaming over SSE; a React chat box in the back-office
+- [ ] Multi-turn tool use with the slice 56 tools, under the user's permissions
+- [ ] Conversations stored; context trimmed by a written rule when it grows
+- [ ] A monthly AI budget per tenant; at the limit the chat says so and stops
+- [ ] Time to first token and total latency in `llm_calls`
+- [ ] Golden conversations in the eval set, including a question the shop's data can't answer
+- [ ] `[later]` the same chat for customers on the storefront (after slice 32)
+
+### 61 · An agent drafts the reorder
+
+**Know first**
+
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Simon Willison: Prompt injection series](https://simonwillison.net/series/prompt-injection/)
+
+**Checklist**
+
+- [ ] ADR first: does reordering need an agent or a fixed workflow with one LLM step? Build the simpler one that passes the evals
+- [ ] The agent reads the slice 43 suggestions and stock, and drafts POs; every PO waits in the approval flow (slice 9 and 20 approvals, the workflow engine once slice 44 exists)
+- [ ] `agent_runs`: steps, tool calls, tokens, outcome; a step limit, a token limit and a timeout
+- [ ] A crashed run resumes without drafting the same PO twice
+- [ ] Injection tests: a supplier note and a product description that give orders are ignored
+- [ ] Task-level eval: the drafted POs equal the slice 43 suggestions
+
+### 62 · Every AI call is traced and priced
+
+**Know first**
+
+- [OpenTelemetry: GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+- [Claude docs: Prompt caching](https://docs.claude.com/en/docs/build-with-claude/prompt-caching); *AI Engineering*, ch. 9–10
+
+**Checklist**
+
+- [ ] One trace per chat turn and per agent run, with the prompt version on every span (the `llm_calls` table until slice 34 brings OpenTelemetry)
+- [ ] Dashboard: cost per tenant and per feature, latency percentiles, eval pass rate per prompt version
+- [ ] Prompts loaded by name and version; a rollback is a configuration change
+- [ ] Prompt caching turned on and the saving measured
+- [ ] A small model for simple requests; the routing rule is accepted only if the evals hold
+- [ ] An alert when a tenant passes 80% of its budget
+
+### 63 · Fine-tuning is tried, or ruled out in writing
+
+**Know first**
+
+- *AI Engineering*, ch. 7 (fine-tuning) and ch. 8 (dataset engineering)
+- [Hu et al., LoRA (2021)](https://arxiv.org/abs/2106.09685); [Hugging Face PEFT](https://huggingface.co/docs/peft)
+
+**Checklist**
+
+- [ ] ADR: prompting vs RAG vs fine-tuning for one concrete task (query → product, or attribute extraction from supplier price lists)
+- [ ] A dataset of a few hundred pairs from the search and review logs, cleaned and deduplicated, with a held-out split
+- [ ] A small LoRA run on an open model in a free notebook
+- [ ] The same eval before and after, with cost and latency; "it did not beat few-shot prompting" is a valid result
+- [ ] A one-page case study of Phase J: problem, architecture, evals, numbers
 
 ## Original stage → slice
 
-Every original stage is covered. Stages 0, 1, 5, 13 and 21 are split, because their parts have different triggers.
+Every original stage is covered. Stages 0, 1, 5, 13 and 21 are split, because their parts have different triggers. Slice 15a (the simulator) is new and has no original stage; Phase J grows out of stage 41.
 
 | Original stage                                        | Slices      |
 |-------------------------------------------------------|-------------|
@@ -1166,10 +1531,11 @@ Every original stage is covered. Stages 0, 1, 5, 13 and 21 are split, because th
 | 18 Delivery                                           | 33          |
 | 19 Integrations                                       | 28          |
 | 20 Observability                                      | 14, 34      |
-| 21 Kubernetes and CD                                  | 12, 35      |
+| 21 Kubernetes and CD                                  | 12, 35, 35a |
 | 22–25 Audit, Media, Supplier portal, Marketplace sync | 36–39       |
 | 26–33 ERP                                             | 40–47       |
-| 34–41 Data and ML                                     | 48–55       |
+| 34–40 Data and ML                                    | 48a–54c     |
+| 41 LLM and GenAI                                      | 55, 56–63   |
 
 ## Slice template
 
